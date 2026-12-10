@@ -99,3 +99,21 @@ Then('el refresh token anterior ya no permite renovar la sesión', async functio
   const response = await this.callRaw('post', '/auth/refresh', this.memory.get('cookieAnterior') as string);
   assert.equal(response.status, 401);
 });
+
+Given('el estudiante inicia sesión con sus credenciales', async function (this: VocaPathWorld) {
+  const response = await this.login(this.email!, this.password!);
+  assert.equal(response.status, 200);
+});
+
+When('el estudiante consulta su perfil', async function (this: VocaPathWorld) {
+  await this.call('get', '/auth/me');
+});
+
+When('un visitante sin sesión consulta su perfil', async function (this: VocaPathWorld) {
+  await this.callRaw('get', '/auth/me');
+});
+
+Then('el perfil muestra el nombre {string} y el correo {string}', function (this: VocaPathWorld, name: string, email: string) {
+  assert.equal(this.response.body.name, name);
+  assert.equal(this.response.body.email, email);
+});

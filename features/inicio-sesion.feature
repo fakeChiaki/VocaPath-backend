@@ -27,6 +27,18 @@ Característica: Iniciar Sesión (UC02)
     Cuando el estudiante envía el correo " SEBA@Test.com " y la contraseña "password123"
     Entonces el sistema responde con un código 200
 
+  Escenario: El estudiante con sesión iniciada consulta su perfil
+    Dado que existe una cuenta registrada con correo "seba@test.com" y contraseña "password123"
+    Y el estudiante inicia sesión con sus credenciales
+    Cuando el estudiante consulta su perfil
+    Entonces el sistema responde con un código 200
+    Y el perfil muestra el nombre "Estudiante" y el correo "seba@test.com"
+    Y la respuesta no incluye la contraseña
+
+  Escenario: Consultar el perfil exige un access token válido
+    Cuando un visitante sin sesión consulta su perfil
+    Entonces el sistema responde con un código 401
+
   Escenario: Las rutas protegidas exigen un access token válido
     Cuando un visitante sin sesión consulta el listado de carreras
     Entonces el sistema responde con un código 401
