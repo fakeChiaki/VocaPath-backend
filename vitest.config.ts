@@ -10,8 +10,27 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov', 'html'],
-      include: ['src/**/*.ts'],
-      exclude: ['src/**/*.spec.ts', 'src/database/migrations/**', 'src/database/schema/**', 'src/main.ts', 'src/scraper/run.ts'],
+      // Ámbito de la entrega: módulos de los casos de uso UC01-03, UC05-06 y UC10-12.
+      include: [
+        'src/app.setup.ts',
+        'src/auth/**/*.ts',
+        'src/users/**/*.ts',
+        'src/scores/**/*.ts',
+        'src/paes-tests/**/*.ts',
+        'src/careers/**/*.ts',
+        'src/favorites/**/*.ts',
+        'src/simulator/**/*.ts',
+      ],
+      // Sin lógica propia: declaraciones de módulos, DTO (validan con decoradores), tipos y glue de Nest/Passport.
+      exclude: [
+        'src/**/*.spec.ts',
+        'src/**/*.module.ts',
+        'src/**/dto/**',
+        'src/**/types/**',
+        'src/auth/decorators/**',
+        'src/auth/guards/local-auth.guard.ts',
+      ],
+      thresholds: { lines: 70, branches: 70, functions: 70, statements: 70 },
     },
     projects: [
       {
