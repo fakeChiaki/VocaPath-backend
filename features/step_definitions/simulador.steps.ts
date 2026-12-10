@@ -64,3 +64,24 @@ Then('el estado de la simulación es {string}', function (this: VocaPathWorld, s
 Then('el puntaje ponderado es {float}', function (this: VocaPathWorld, score: number) {
   assert.equal(this.response.body.weightedScore, score);
 });
+
+interface BreakdownRow {
+  factor: string;
+  weight: number;
+  score: number;
+  contribution: number;
+}
+
+Then(
+  'el desglose incluye {string} con ponderación {int}, puntaje {int} y aporte {int}',
+  function (this: VocaPathWorld, factor: string, weight: number, score: number, contribution: number) {
+    const row = (this.response.body.breakdown as BreakdownRow[]).find((r) => r.factor === factor);
+    assert.ok(row, `El desglose no incluye ${factor}`);
+    assert.deepEqual({ weight: row.weight, score: row.score, contribution: row.contribution }, { weight, score, contribution });
+  },
+);
+
+Then('la suma de los aportes del desglose es {int}', function (this: VocaPathWorld, total: number) {
+  const sum = (this.response.body.breakdown as BreakdownRow[]).reduce((acc, r) => acc + r.contribution, 0);
+  assert.equal(Math.round(sum * 100) / 100, total);
+});

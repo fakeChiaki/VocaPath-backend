@@ -3,6 +3,17 @@ import { CareersService } from '../careers/careers.service.js';
 import type { ScoreFactor } from '../database/schema/index.js';
 import { ScoresService } from '../scores/scores.service.js';
 
+const FACTOR_ORDER: ScoreFactor[] = ['nem', 'ranking', 'lectora', 'matematica', 'matematica2', 'historia', 'ciencias'];
+
+const round2 = (value: number) => Math.round(value * 100) / 100;
+
+export interface BreakdownRow {
+  factor: ScoreFactor | 'historiaOCiencias';
+  weight: number;
+  score: number;
+  contribution: number;
+}
+
 @Injectable()
 export class SimulatorService {
   constructor(
@@ -40,6 +51,7 @@ export class SimulatorService {
         missingFactors,
         missingAnyOf,
         weightedScore: null,
+        breakdown: [] as BreakdownRow[],
       };
     }
 
@@ -50,6 +62,7 @@ export class SimulatorService {
         missingFactors: [],
         missingAnyOf: null,
         weightedScore: null,
+        breakdown: [] as BreakdownRow[],
       };
     }
 
@@ -63,12 +76,24 @@ export class SimulatorService {
     }
     const roundedScore = Math.round(weightedScore * 100) / 100;
 
+    const breakdown: BreakdownRow[] = FACTOR_ORDER.filter((factor) => requiredFactors.includes(factor)).map((factor) => {
+      const weight = factorWeights[factor];
+      const score = scoresByFactor.get(factor)!;
+      return { factor, weight, score, contribution: round2((weight * score) / 100) };
+    });
+    if (historiaOCiencias) {
+      const weight = Math.max(factorWeights.historia, factorWeights.ciencias);
+      const score = Math.max(...historiaCiencias);
+      breakdown.push({ factor: 'historiaOCiencias', weight, score, contribution: round2((weight * score) / 100) });
+    }
+
     return {
       career: summary,
       status: (roundedScore >= career.cutoffScore ? 'success' : 'not_enough') as 'success' | 'not_enough',
       missingFactors: [],
       missingAnyOf: null,
       weightedScore: roundedScore,
+      breakdown,
     };
   }
 }
