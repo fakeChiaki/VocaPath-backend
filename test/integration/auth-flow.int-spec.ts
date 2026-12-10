@@ -94,8 +94,12 @@ describe('Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, gu
   });
 
   it('las rutas protegidas exigen un access token válido', async () => {
-    await http().get('/careers').expect(401);
-    await http().get('/auth/me').expect(401);
-    await http().get('/scores').set('Authorization', 'Bearer abc.def.ghi').expect(401);
+    const responses = await Promise.all([
+      http().get('/careers'),
+      http().get('/auth/me'),
+      http().get('/scores').set('Authorization', 'Bearer abc.def.ghi'),
+    ]);
+
+    expect(responses.map((r) => r.status)).toEqual([401, 401, 401]);
   });
 });
