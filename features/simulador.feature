@@ -36,6 +36,13 @@ Característica: Simular Postulación PAES (UC12)
     Cuando el estudiante simula su postulación a "Agronomía"
     Entonces el estado de la simulación es "cutoff_unavailable"
 
+  Escenario: La simulación detalla el aporte de cada factor
+    Dado que el estudiante tiene todos los puntajes exigidos por "Medicina" en 800
+    Cuando el estudiante simula su postulación a "Medicina"
+    Entonces el desglose incluye "nem" con ponderación 10, puntaje 800 y aporte 80
+    Y el desglose incluye "ranking" con ponderación 30, puntaje 800 y aporte 240
+    Y la suma de los aportes del desglose es 800
+
   Escenario: Con Historia o Ciencias se usa el mayor de los dos puntajes
     Dado que el estudiante tiene registrados los siguientes puntajes:
       | factor     | puntaje |

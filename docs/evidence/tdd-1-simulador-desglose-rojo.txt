@@ -1,0 +1,123 @@
+Ciclo TDD 1 (UC12 Simulador) - fase ROJA
+Comando: pnpm exec vitest run --project unit src/simulator
+Motivo del fallo esperado: la respuesta del simulador aun no incluye el campo breakdown
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.12 C:/Users/WindO/Documents/Github/VocaPath-backend
+
+ ❯ |unit| src/simulator/simulator.service.spec.ts (4 tests | 4 failed) 8ms
+     × detalla ponderación, puntaje y aporte de cada factor exigido, en orden estándar 5ms
+     × con Historia o Ciencias entrega una sola fila con el mayor de los dos puntajes 0ms
+     × no entrega desglose cuando faltan puntajes 0ms
+     × no entrega desglose cuando la carrera no publica su corte 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| src/simulator/simulator.service.spec.ts > SimulatorService.simulate: desglose ponderado > detalla ponderación, puntaje y aporte de cada factor exigido, en orden estándar
+AssertionError: expected undefined to deeply equal [ { factor: 'nem', …(3) }, …(4) ]
+
+- Expected:
+[
+  {
+    "contribution": 80,
+    "factor": "nem",
+    "score": 800,
+    "weight": 10,
+  },
+  {
+    "contribution": 270,
+    "factor": "ranking",
+    "score": 900,
+    "weight": 30,
+  },
+  {
+    "contribution": 105,
+    "factor": "lectora",
+    "score": 700,
+    "weight": 15,
+  },
+  {
+    "contribution": 212.5,
+    "factor": "matematica",
+    "score": 850,
+    "weight": 25,
+  },
+  {
+    "contribution": 150,
+    "factor": "ciencias",
+    "score": 750,
+    "weight": 20,
+  },
+]
+
++ Received:
+undefined
+
+ ❯ src/simulator/simulator.service.spec.ts:30:30
+     28|
+     29|     expect(result.weightedScore).toBe(817.5);
+     30|     expect(result.breakdown).toEqual([
+       |                              ^
+     31|       { factor: 'nem', weight: 10, score: 800, contribution: 80 },
+     32|       { factor: 'ranking', weight: 30, score: 900, contribution: 270 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| src/simulator/simulator.service.spec.ts > SimulatorService.simulate: desglose ponderado > con Historia o Ciencias entrega una sola fila con el mayor de los dos puntajes
+TypeError: Cannot read properties of undefined (reading 'at')
+ ❯ src/simulator/simulator.service.spec.ts:48:29
+     46|     const result = await service.simulate('user-1', 'career-1');
+     47|
+     48|     expect(result.breakdown.at(-1)).toEqual({ factor: 'historiaOCienci…
+       |                             ^
+     49|     expect(result.breakdown).toHaveLength(5);
+     50|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| src/simulator/simulator.service.spec.ts > SimulatorService.simulate: desglose ponderado > no entrega desglose cuando faltan puntajes
+AssertionError: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ src/simulator/simulator.service.spec.ts:58:30
+     56|
+     57|     expect(result.status).toBe('missing_scores');
+     58|     expect(result.breakdown).toEqual([]);
+       |                              ^
+     59|   });
+     60|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| src/simulator/simulator.service.spec.ts > SimulatorService.simulate: desglose ponderado > no entrega desglose cuando la carrera no publica su corte
+AssertionError: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ src/simulator/simulator.service.spec.ts:70:30
+     68|
+     69|     expect(result.status).toBe('cutoff_unavailable');
+     70|     expect(result.breakdown).toEqual([]);
+       |                              ^
+     71|   });
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  15:47:12
+   Duration  1.12s (transform 164ms, setup 0ms, import 939ms, tests 8ms, environment 0ms)
+
