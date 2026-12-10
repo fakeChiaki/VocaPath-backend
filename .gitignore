@@ -23,3 +23,9 @@ lerna-debug.log*
 # temp directory
 .temp
 .tmp
+
+# Cobertura de pruebas
+coverage/
+
+# Credenciales locales de SonarQube
+.sonar.local

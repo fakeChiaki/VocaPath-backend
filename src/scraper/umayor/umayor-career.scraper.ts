@@ -2,8 +2,9 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
 import { DRIZZLE_CLIENT } from '../../database/database.constants.js';
 import type { DrizzleDb } from '../../database/database.types.js';
-import { careers, scrapeRuns, universities } from '../../database/schema/index.js';
+import { careers, universities } from '../../database/schema/index.js';
 import { fetchHtml } from '../http.js';
+import { recordScrapeRun } from '../scrape-run.js';
 import { normalizeName, parseUmayorCareerPage, parseUmayorListing, type UmayorCareer } from './umayor-career.parser.js';
 
 const LISTING_URL = 'https://www.admisionmayor.cl/admision-temuco/carreras';
@@ -17,31 +18,11 @@ export class UmayorCareerScraper {
 
   constructor(@Inject(DRIZZLE_CLIENT) private readonly db: DrizzleDb) {}
 
-  async run() {
-    const startedAt = new Date();
-    try {
+  run() {
+    return recordScrapeRun(this.db, this.logger, 'UMayor', async () => {
       const { pages, failures } = await this.fetchCareers();
-      const itemsUpdated = await this.persist(pages);
-      await this.db.insert(scrapeRuns).values({
-        target: 'careers',
-        status: failures.length > 0 ? 'partial' : 'success',
-        startedAt,
-        finishedAt: new Date(),
-        itemsUpdated,
-        errorMessage: failures.length > 0 ? `UMayor: ${failures.length} páginas fallaron (${failures.slice(0, 3).join(', ')})` : null,
-      });
-      this.logger.log(`Fichas UMayor sincronizadas: ${itemsUpdated} carreras actualizadas, ${failures.length} páginas con error`);
-      return itemsUpdated;
-    } catch (error) {
-      await this.db.insert(scrapeRuns).values({
-        target: 'careers',
-        status: 'failure',
-        startedAt,
-        finishedAt: new Date(),
-        errorMessage: `UMayor: ${error instanceof Error ? error.message : String(error)}`,
-      });
-      throw error;
-    }
+      return { itemsUpdated: await this.persist(pages), failures };
+    });
   }
 
   private async fetchCareers() {

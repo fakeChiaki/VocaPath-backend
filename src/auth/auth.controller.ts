@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   HttpCode,
   HttpStatus,
   Post,
@@ -15,6 +16,7 @@ import { CurrentUser } from './decorators/current-user.decorator.js';
 import { Public } from './decorators/public.decorator.js';
 import { RegisterDto } from './dto/register.dto.js';
 import { LocalAuthGuard } from './guards/local-auth.guard.js';
+import type { AuthenticatedUser } from './types/authenticated-user.interface.js';
 
 const REFRESH_TOKEN_COOKIE = 'refresh_token';
 const REFRESH_TOKEN_COOKIE_PATH = '/auth';
@@ -38,6 +40,11 @@ export class AuthController {
     const { accessToken, refreshToken } = await this.authService.login(user);
     this.setRefreshTokenCookie(res, refreshToken);
     return { accessToken, user };
+  }
+
+  @Get('me')
+  me(@CurrentUser() user: AuthenticatedUser) {
+    return { id: user.id, name: user.name, email: user.email };
   }
 
   @Public()

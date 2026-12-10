@@ -28,8 +28,11 @@ function normalizeText(text: string) {
   return clean(text).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 }
 
+/** Nombre comparable: sin acentos, sin asteriscos y sin el sufijo entre paréntesis (p. ej. "(Doble Grado)"). */
 export function normalizeCareerName(text: string) {
-  return normalizeText(text.replace(/\(.*?\)/g, '').replace(/\*/g, ''));
+  const open = text.indexOf('(');
+  const base = open === -1 ? text : text.slice(0, open);
+  return normalizeText(base.replaceAll('*', ''));
 }
 
 function score(value: string | undefined) {

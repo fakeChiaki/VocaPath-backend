@@ -1,0 +1,43 @@
+Cobertura de pruebas unitarias sobre el ambito implementado (UC01-03, UC05-06, UC10-12)
+Comando: pnpm run test:cov:unit
+Umbral configurado: 70% en lineas, ramas, funciones y sentencias
+
+$ vitest run --project unit --coverage
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+ RUN  v4.1.12 C:/Users/WindO/Documents/Github/VocaPath-backend
+      Coverage enabled with v8
+ Test Files  14 passed (14)
+      Tests  94 passed (94)
+   Start at  17:15:21
+   Duration  2.70s (transform 1.85s, setup 0ms, import 18.78s, tests 1.30s, environment 2ms)
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |     100 |    92.19 |     100 |     100 |                   
+ src/auth          |     100 |    96.87 |     100 |     100 |                   
+  ...controller.ts |     100 |     87.5 |     100 |     100 | 24                
+ src/auth/guards   |     100 |       75 |     100 |     100 |                   
+  ...auth.guard.ts |     100 |       75 |     100 |     100 | 6                 
+ ...uth/strategies |     100 |    66.66 |     100 |     100 |                   
+  jwt.strategy.ts  |     100 |       75 |     100 |     100 | 8                 
+  ...l.strategy.ts |     100 |       50 |     100 |     100 | 6                 
+ src/careers       |     100 |    95.83 |     100 |     100 |                   
+  ...controller.ts |     100 |       90 |     100 |     100 | 5                 
+ src/favorites     |     100 |       50 |     100 |     100 |                   
+  ...controller.ts |     100 |       50 |     100 |     100 | 6                 
+ src/paes-tests    |     100 |       96 |     100 |     100 |                   
+  ...controller.ts |     100 |     87.5 |     100 |     100 | 28                
+ src/scores        |     100 |       90 |     100 |     100 |                   
+  ...controller.ts |     100 |       75 |     100 |     100 | 15                
+ src/simulator     |     100 |       88 |     100 |     100 |                   
+  ...controller.ts |     100 |       50 |     100 |     100 | 6                 
+  ...or.service.ts |     100 |    85.71 |     100 |     100 | 7-29              
+-------------------|---------|----------|---------|---------|-------------------
+=============================== Coverage summary ===============================
+Statements   : 100% ( 300/300 )
+Branches     : 92.19% ( 130/141 )
+Functions    : 100% ( 102/102 )
+Lines        : 100% ( 282/282 )
+================================================================================

@@ -2,8 +2,9 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
 import { DRIZZLE_CLIENT } from '../../database/database.constants.js';
 import type { DrizzleDb } from '../../database/database.types.js';
-import { careers, scrapeRuns, universities } from '../../database/schema/index.js';
+import { careers, universities } from '../../database/schema/index.js';
 import { fetchHtml } from '../http.js';
+import { recordScrapeRun } from '../scrape-run.js';
 import { parseUstCareerPage, ustCareerUrl } from './ust-career.parser.js';
 
 const PAGE_DELAY_MS = 300;
@@ -16,30 +17,8 @@ export class UstCareerScraper {
 
   constructor(@Inject(DRIZZLE_CLIENT) private readonly db: DrizzleDb) {}
 
-  async run() {
-    const startedAt = new Date();
-    try {
-      const { itemsUpdated, failures } = await this.sync();
-      await this.db.insert(scrapeRuns).values({
-        target: 'careers',
-        status: failures.length > 0 ? 'partial' : 'success',
-        startedAt,
-        finishedAt: new Date(),
-        itemsUpdated,
-        errorMessage: failures.length > 0 ? `UST: ${failures.length} páginas fallaron (${failures.slice(0, 3).join(', ')})` : null,
-      });
-      this.logger.log(`Fichas UST sincronizadas: ${itemsUpdated} carreras actualizadas, ${failures.length} páginas con error`);
-      return itemsUpdated;
-    } catch (error) {
-      await this.db.insert(scrapeRuns).values({
-        target: 'careers',
-        status: 'failure',
-        startedAt,
-        finishedAt: new Date(),
-        errorMessage: `UST: ${error instanceof Error ? error.message : String(error)}`,
-      });
-      throw error;
-    }
+  run() {
+    return recordScrapeRun(this.db, this.logger, 'UST', () => this.sync());
   }
 
   private async sync() {
