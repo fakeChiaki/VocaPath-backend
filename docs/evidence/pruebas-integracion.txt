@@ -1,0 +1,23 @@
+Pruebas de integracion (Vitest + NestJS + supertest + PostgreSQL real vocapath_test)
+Comando: pnpm exec vitest run --project integration --reporter=verbose
+
+ ✓ |integration| test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > el simulador usa los puntajes guardados y el desglose suma el puntaje ponderado 305ms
+ ✓ |integration| test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > el simulador distingue puntaje insuficiente, puntajes faltantes y carrera sin corte 247ms
+ ✓ |integration| test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > con Historia o Ciencias basta uno de los dos puntajes y se usa el mayor 217ms
+ ✓ |integration| test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > rendir la prueba PAES guarda el puntaje y un puntaje manual posterior borra ese intento 230ms
+ ✓ |integration| test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > retomar la prueba reemplaza el intento anterior y la revisión muestra el último 236ms
+ ✓ |integration| test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > las favoritas son idempotentes, se listan completas y se pueden quitar 213ms
+ ✓ |integration| test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > cada estudiante ve solo sus propios puntajes y favoritas 347ms
+ ✓ |integration| test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > el comparador entrega las dos carreras pedidas, en ese orden, y valida la cantidad 202ms
+ ✓ |integration| test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > registra, inicia sesión y consulta el perfil con el access token 227ms
+ ✓ |integration| test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > guarda la contraseña hasheada y el correo normalizado en la base de datos 116ms
+ ✓ |integration| test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > rechaza el mismo correo con otra capitalización y ante registros simultáneos 188ms
+ ✓ |integration| test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > renueva la sesión rotando el refresh token: el anterior deja de servir 180ms
+ ✓ |integration| test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > ante renovaciones simultáneas con la misma cookie solo una prospera 167ms
+ ✓ |integration| test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > cerrar sesión revoca el refresh token en la base de datos, incluso con el access token vencido 186ms
+ ✓ |integration| test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > las rutas protegidas exigen un access token válido 45ms
+ ✓ |integration| test/integration/health.int-spec.ts > Aplicación (integración) > GET / es público 21ms
+ ✓ |integration| test/integration/health.int-spec.ts > Aplicación (integración) > las rutas protegidas exigen sesión 15ms
+ Test Files  3 passed (3)
+      Tests  17 passed (17)
+   Duration  9.59s (transform 554ms, setup 0ms, import 5.17s, tests 3.59s, environment 0ms)
