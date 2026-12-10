@@ -70,3 +70,19 @@ describe('SimulatorService.simulate: desglose ponderado', () => {
     expect(result.breakdown).toEqual([]);
   });
 });
+
+describe('SimulatorService.simulate: frontera del puntaje de corte', () => {
+  const weights: Weights = { nem: 50, ranking: 50 };
+
+  it('un puntaje ponderado exactamente igual al corte alcanza', async () => {
+    const service = buildService({ cutoffScore: 705.4, weights }, { nem: 705.4, ranking: 705.4 });
+
+    expect((await service.simulate('user-1', 'career-1')).status).toBe('success');
+  });
+
+  it('un puntaje ponderado apenas bajo el corte no alcanza', async () => {
+    const service = buildService({ cutoffScore: 705.4, weights }, { nem: 705.39, ranking: 705.39 });
+
+    expect((await service.simulate('user-1', 'career-1')).status).toBe('not_enough');
+  });
+});
