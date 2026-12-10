@@ -1,0 +1,248 @@
+Comando: pnpm run test:bdd (features Gherkin + glue code)
+
+$ tsx node_modules/@cucumber/cucumber/bin/cucumber.js
+
+Característica: Cerrar Sesión (UC03)
+
+  Escenario: Cerrar sesión revoca la sesión                        # features\cierre-sesion.feature:7
+    ✔ Dado que el estudiante tiene sesión iniciada                 # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando el estudiante cierra sesión                           # features\step_definitions\autenticacion.steps.ts:71
+    ✔ Entonces el sistema responde con un código 204               # features\step_definitions\comunes.steps.ts:15
+    ✔ Y la cookie "refresh_token" es eliminada                     # features\step_definitions\autenticacion.steps.ts:80
+    ✔ Y al renovar la sesión el sistema responde con un código 401 # features\step_definitions\autenticacion.steps.ts:87
+
+  Escenario: Cerrar sesión funciona aunque el access token haya vencido # features\cierre-sesion.feature:14
+    ✔ Dado que el estudiante tiene sesión iniciada                      # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando el estudiante cierra sesión con un access token vencido    # features\step_definitions\autenticacion.steps.ts:76
+    ✔ Entonces el sistema responde con un código 204                    # features\step_definitions\comunes.steps.ts:15
+    ✔ Y al renovar la sesión el sistema responde con un código 401      # features\step_definitions\autenticacion.steps.ts:87
+
+  Escenario: Renovar la sesión rota el refresh token              # features\cierre-sesion.feature:20
+    ✔ Dado que el estudiante tiene sesión iniciada                # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando el estudiante renueva su sesión                      # features\step_definitions\autenticacion.steps.ts:92
+    ✔ Entonces el sistema responde con un código 200              # features\step_definitions\comunes.steps.ts:15
+    ✔ Y la respuesta incluye un access token                      # features\step_definitions\autenticacion.steps.ts:59
+    ✔ Y el refresh token anterior ya no permite renovar la sesión # features\step_definitions\autenticacion.steps.ts:98
+
+Característica: Comparar Carreras (UC10)
+
+  Esquema del escenario: Validación de la cantidad de carreras a comparar # features\comparador.feature:14
+    ✔ Dado que el estudiante tiene sesión iniciada                        # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando solicita comparar las carreras "un-solo-id"                  # features\step_definitions\carreras.steps.ts:13
+    ✔ Entonces el sistema responde con un código 400                      # features\step_definitions\comunes.steps.ts:15
+
+  Esquema del escenario: Validación de la cantidad de carreras a comparar # features\comparador.feature:15
+    ✔ Dado que el estudiante tiene sesión iniciada                        # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando solicita comparar las carreras "mismo-id,mismo-id"           # features\step_definitions\carreras.steps.ts:13
+    ✔ Entonces el sistema responde con un código 400                      # features\step_definitions\comunes.steps.ts:15
+
+  Escenario: Comparación exitosa de dos carreras de universidades distintas                                   # features\comparador.feature:17
+    ✔ Dado que el estudiante tiene sesión iniciada                                                            # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando solicita comparar la carrera "Medicina" de "UFRO" con la carrera "Ingeniería Comercial" de "UCT" # features\step_definitions\carreras.steps.ts:17
+    ✔ Entonces el sistema responde con un código 200                                                          # features\step_definitions\comunes.steps.ts:15
+    ✔ Y la respuesta contiene exactamente 2 carreras                                                          # features\step_definitions\carreras.steps.ts:25
+
+Característica: Gestionar Carreras Favoritas (UC11)
+
+  Escenario: Marcar una carrera como favorita es una operación idempotente   # features\favoritas.feature:7
+    ✔ Dado que el estudiante tiene sesión iniciada                           # features\step_definitions\comunes.steps.ts:7
+    ✔ Y la carrera "Medicina" no está marcada como favorita                  # features\step_definitions\carreras.steps.ts:29
+    ✔ Cuando el estudiante marca "Medicina" como favorita dos veces seguidas # features\step_definitions\carreras.steps.ts:39
+    ✔ Entonces ambas peticiones responden con un código 201                  # features\step_definitions\carreras.steps.ts:45
+    ✔ Y el listado de favoritas contiene "Medicina" una sola vez             # features\step_definitions\carreras.steps.ts:49
+
+  Escenario: Quitar una carrera de favoritas                # features\favoritas.feature:14
+    ✔ Dado que el estudiante tiene sesión iniciada          # features\step_definitions\comunes.steps.ts:7
+    ✔ Y la carrera "Medicina" está marcada como favorita    # features\step_definitions\carreras.steps.ts:33
+    ✔ Cuando el estudiante la desmarca                      # features\step_definitions\carreras.steps.ts:53
+    ✔ Entonces el sistema responde con un código 204        # features\step_definitions\comunes.steps.ts:15
+    ✔ Y "Medicina" ya no aparece en el listado de favoritas # features\step_definitions\carreras.steps.ts:57
+
+  Escenario: No se puede marcar una carrera que no existe              # features\favoritas.feature:21
+    ✔ Dado que el estudiante tiene sesión iniciada                     # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando el estudiante marca una carrera inexistente como favorita # features\step_definitions\carreras.steps.ts:61
+    ✔ Entonces el sistema responde con un código 404                   # features\step_definitions\comunes.steps.ts:15
+
+Característica: Iniciar Sesión (UC02)
+
+  Escenario: Inicio de sesión exitoso                                                             # features\inicio-sesion.feature:7
+    ✔ Dado que existe una cuenta registrada con correo "seba@test.com" y contraseña "password123" # features\step_definitions\autenticacion.steps.ts:10
+    ✔ Cuando el estudiante envía sus credenciales correctas al sistema                            # features\step_definitions\autenticacion.steps.ts:44
+    ✔ Entonces el sistema responde con un código 200                                              # features\step_definitions\comunes.steps.ts:15
+    ✔ Y la respuesta incluye un access token                                                      # features\step_definitions\autenticacion.steps.ts:59
+    ✔ Y el navegador recibe una cookie "refresh_token" de tipo httpOnly                           # features\step_definitions\autenticacion.steps.ts:64
+
+  Esquema del escenario: Inicio de sesión con credenciales inválidas                              # features\inicio-sesion.feature:22
+    ✔ Dado que existe una cuenta registrada con correo "seba@test.com" y contraseña "password123" # features\step_definitions\autenticacion.steps.ts:10
+    ✔ Cuando el estudiante envía el correo "seba@test.com" y la contraseña "incorrecta123"        # features\step_definitions\autenticacion.steps.ts:48
+    ✔ Entonces el sistema responde con un código 401                                              # features\step_definitions\comunes.steps.ts:15
+    ✔ Y el mensaje de error es "Credenciales inválidas"                                           # features\step_definitions\comunes.steps.ts:19
+
+  Esquema del escenario: Inicio de sesión con credenciales inválidas                              # features\inicio-sesion.feature:23
+    ✔ Dado que existe una cuenta registrada con correo "seba@test.com" y contraseña "password123" # features\step_definitions\autenticacion.steps.ts:10
+    ✔ Cuando el estudiante envía el correo "inexistente@test.com" y la contraseña "password123"   # features\step_definitions\autenticacion.steps.ts:48
+    ✔ Entonces el sistema responde con un código 401                                              # features\step_definitions\comunes.steps.ts:15
+    ✔ Y el mensaje de error es "Credenciales inválidas"                                           # features\step_definitions\comunes.steps.ts:19
+
+  Escenario: El correo no distingue mayúsculas ni espacios                                        # features\inicio-sesion.feature:25
+    ✔ Dado que existe una cuenta registrada con correo "seba@test.com" y contraseña "password123" # features\step_definitions\autenticacion.steps.ts:10
+    ✔ Cuando el estudiante envía el correo " SEBA@Test.com " y la contraseña "password123"        # features\step_definitions\autenticacion.steps.ts:48
+    ✔ Entonces el sistema responde con un código 200                                              # features\step_definitions\comunes.steps.ts:15
+
+  Escenario: Las rutas protegidas exigen un access token válido      # features\inicio-sesion.feature:30
+    ✔ Cuando un visitante sin sesión consulta el listado de carreras # features\step_definitions\autenticacion.steps.ts:55
+    ✔ Entonces el sistema responde con un código 401                 # features\step_definitions\comunes.steps.ts:15
+
+Característica: Rendir Prueba Tipo PAES (UC05)
+
+  Escenario: Rendir la prueba de Ciencias requiere elegir una mención                    # features\prueba-paes.feature:7
+    ✔ Dado que el estudiante tiene sesión iniciada                                       # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando solicita el banco de preguntas de la materia "ciencias" sin indicar mención # features\step_definitions\prueba-paes.steps.ts:27
+    ✔ Entonces el sistema responde con un código 400                                     # features\step_definitions\comunes.steps.ts:15
+    ✔ Y el mensaje de error es "Debes indicar una mención para Ciencias"                 # features\step_definitions\comunes.steps.ts:19
+
+  Escenario: Calificación correcta de una prueba rendida               # features\prueba-paes.feature:13
+    ✔ Dado que el estudiante tiene sesión iniciada                     # features\step_definitions\comunes.steps.ts:7
+    ✔ Y el banco de preguntas de "lectora" tiene 4 preguntas           # features\step_definitions\prueba-paes.steps.ts:34
+    ✔ Cuando el estudiante responde correctamente 1 de las 4 preguntas # features\step_definitions\prueba-paes.steps.ts:39
+    ✔ Y envía sus respuestas                                           # features\step_definitions\prueba-paes.steps.ts:47
+    ✔ Entonces el sistema responde con un código 201                   # features\step_definitions\comunes.steps.ts:15
+    ✔ Y el puntaje calculado es 588                                    # features\step_definitions\prueba-paes.steps.ts:51
+    ✔ Y su puntaje de "lectora" es 588 con origen "paes_attempt"       # features\step_definitions\puntajes.steps.ts:30
+
+  Escenario: Retomar la prueba reemplaza el intento anterior                                      # features\prueba-paes.feature:22
+    ✔ Dado que el estudiante ya rindió la prueba de "lectora" con puntaje 588                     # features\step_definitions\prueba-paes.steps.ts:55
+    ✔ Cuando el estudiante vuelve a rendir la prueba de "lectora" respondiendo todo correctamente # features\step_definitions\prueba-paes.steps.ts:67
+    ✔ Entonces el sistema responde con un código 201                                              # features\step_definitions\comunes.steps.ts:15
+    ✔ Y el puntaje calculado es 1000                                                              # features\step_definitions\prueba-paes.steps.ts:51
+    ✔ Y solo existe un intento de "lectora" para ese estudiante en la base de datos               # features\step_definitions\prueba-paes.steps.ts:80
+
+Característica: Revisar Puntajes por Materia (UC06)
+
+  Escenario: Registrar un puntaje manualmente               # features\puntajes.feature:10
+    ✔ Dado que el estudiante tiene sesión iniciada          # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando el estudiante registra el puntaje 850 en "nem" # features\step_definitions\puntajes.steps.ts:17
+    ✔ Entonces el sistema responde con un código 200        # features\step_definitions\comunes.steps.ts:15
+    ✔ Y su puntaje de "nem" es 850 con origen "manual"      # features\step_definitions\puntajes.steps.ts:30
+
+  Esquema del escenario: Rechazo de puntajes fuera de rango # features\puntajes.feature:21
+    ✔ Dado que el estudiante tiene sesión iniciada          # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando el estudiante registra el puntaje 99 en "nem"  # features\step_definitions\puntajes.steps.ts:17
+    ✔ Entonces el sistema responde con un código 400        # features\step_definitions\comunes.steps.ts:15
+
+  Esquema del escenario: Rechazo de puntajes fuera de rango  # features\puntajes.feature:22
+    ✔ Dado que el estudiante tiene sesión iniciada           # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando el estudiante registra el puntaje 1001 en "nem" # features\step_definitions\puntajes.steps.ts:17
+    ✔ Entonces el sistema responde con un código 400         # features\step_definitions\comunes.steps.ts:15
+
+  Escenario: Rechazo de una materia inexistente                # features\puntajes.feature:24
+    ✔ Dado que el estudiante tiene sesión iniciada             # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando el estudiante registra el puntaje 700 en "fisica" # features\step_definitions\puntajes.steps.ts:17
+    ✔ Entonces el sistema responde con un código 400           # features\step_definitions\comunes.steps.ts:15
+
+  Escenario: Eliminar un puntaje                                      # features\puntajes.feature:28
+    ✔ Dado que el estudiante tiene sesión iniciada                    # features\step_definitions\comunes.steps.ts:7
+    ✔ Dado que el estudiante tiene registrado el puntaje 850 en "nem" # features\step_definitions\puntajes.steps.ts:21
+    ✔ Cuando el estudiante elimina su puntaje de "nem"                # features\step_definitions\puntajes.steps.ts:26
+    ✔ Entonces el sistema responde con un código 204                  # features\step_definitions\comunes.steps.ts:15
+    ✔ Y "nem" ya no aparece en sus puntajes                           # features\step_definitions\puntajes.steps.ts:40
+
+  Escenario: Eliminar un puntaje que no existe             # features\puntajes.feature:34
+    ✔ Dado que el estudiante tiene sesión iniciada         # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando el estudiante elimina su puntaje de "ranking" # features\step_definitions\puntajes.steps.ts:26
+    ✔ Entonces el sistema responde con un código 404       # features\step_definitions\comunes.steps.ts:15
+
+  Escenario: Un puntaje manual reemplaza al de una prueba rendida             # features\puntajes.feature:38
+    ✔ Dado que el estudiante tiene sesión iniciada                            # features\step_definitions\comunes.steps.ts:7
+    ✔ Dado que el estudiante ya rindió la prueba de "lectora" con puntaje 588 # features\step_definitions\prueba-paes.steps.ts:55
+    ✔ Cuando el estudiante registra el puntaje 700 en "lectora"               # features\step_definitions\puntajes.steps.ts:17
+    ✔ Entonces el sistema responde con un código 200                          # features\step_definitions\comunes.steps.ts:15
+    ✔ Y su puntaje de "lectora" es 700 con origen "manual"                    # features\step_definitions\puntajes.steps.ts:30
+    ✔ Y ya no existe un intento de "lectora" para ese estudiante              # features\step_definitions\prueba-paes.steps.ts:75
+
+Característica: Registrarse (UC01)
+
+  Escenario: Registro exitoso                                                                                           # features\registro.feature:7
+    ✔ Dado que no existe una cuenta con correo "nueva@test.com"                                                         # features\step_definitions\autenticacion.steps.ts:5
+    ✔ Cuando el visitante se registra con nombre "Nueva Estudiante", correo "nueva@test.com" y contraseña "password123" # features\step_definitions\autenticacion.steps.ts:18
+    ✔ Entonces el sistema responde con un código 201                                                                    # features\step_definitions\comunes.steps.ts:15
+    ✔ Y la respuesta no incluye la contraseña                                                                           # features\step_definitions\autenticacion.steps.ts:32
+    ✔ Y el estudiante puede iniciar sesión con correo "nueva@test.com" y contraseña "password123"                       # features\step_definitions\autenticacion.steps.ts:36
+
+  Escenario: No se permite registrar dos veces el mismo correo                                                     # features\registro.feature:14
+    ✔ Dado que existe una cuenta registrada con correo "seba@test.com" y contraseña "password123"                  # features\step_definitions\autenticacion.steps.ts:10
+    ✔ Cuando el visitante se registra con nombre "Otra Persona", correo "SEBA@Test.com" y contraseña "password123" # features\step_definitions\autenticacion.steps.ts:18
+    ✔ Entonces el sistema responde con un código 409                                                               # features\step_definitions\comunes.steps.ts:15
+    ✔ Y el mensaje de error es "Ya existe una cuenta con ese correo"                                               # features\step_definitions\comunes.steps.ts:19
+
+  Escenario: Las contraseñas deben coincidir                                                             # features\registro.feature:20
+    ✔ Cuando el visitante intenta registrarse con contraseña "password123" y confirmación "otraclave456" # features\step_definitions\autenticacion.steps.ts:25
+    ✔ Entonces el sistema responde con un código 400                                                     # features\step_definitions\comunes.steps.ts:15
+    ✔ Y el mensaje de error es "Las contraseñas no coinciden"                                            # features\step_definitions\comunes.steps.ts:19
+
+  Esquema del escenario: Datos de registro inválidos                                                  # features\registro.feature:31
+    ✔ Cuando el visitante se registra con nombre "A", correo "ok@test.com" y contraseña "password123" # features\step_definitions\autenticacion.steps.ts:18
+    ✔ Entonces el sistema responde con un código 400                                                  # features\step_definitions\comunes.steps.ts:15
+
+  Esquema del escenario: Datos de registro inválidos                                                     # features\registro.feature:32
+    ✔ Cuando el visitante se registra con nombre "Ana", correo "no-es-correo" y contraseña "password123" # features\step_definitions\autenticacion.steps.ts:18
+    ✔ Entonces el sistema responde con un código 400                                                     # features\step_definitions\comunes.steps.ts:15
+
+  Esquema del escenario: Datos de registro inválidos                                              # features\registro.feature:33
+    ✔ Cuando el visitante se registra con nombre "Ana", correo "ok@test.com" y contraseña "corta" # features\step_definitions\autenticacion.steps.ts:18
+    ✔ Entonces el sistema responde con un código 400                                              # features\step_definitions\comunes.steps.ts:15
+
+Característica: Simular Postulación PAES (UC12)
+
+  Escenario: La simulación se bloquea si faltan puntajes                       # features\simulador.feature:10
+    ✔ Dado que el estudiante tiene sesión iniciada                             # features\step_definitions\comunes.steps.ts:7
+    ✔ Dado que no tiene registrado un puntaje de "ranking"                     # features\step_definitions\puntajes.steps.ts:44
+    ✔ Y "Medicina" exige un puntaje de "ranking" mayor a 0                     # features\step_definitions\simulador.steps.ts:25
+    ✔ Cuando el estudiante simula su postulación a "Medicina"                  # features\step_definitions\simulador.steps.ts:43
+    ✔ Entonces el sistema responde con un código 200 y estado "missing_scores" # features\step_definitions\simulador.steps.ts:47
+    ✔ Y el detalle de puntajes faltantes incluye "ranking"                     # features\step_definitions\simulador.steps.ts:55
+
+  Esquema del escenario: Resultado de la simulación según el puntaje ponderado       # features\simulador.feature:25
+    ✔ Dado que el estudiante tiene sesión iniciada                                   # features\step_definitions\comunes.steps.ts:7
+    ✔ Dado que el estudiante tiene todos los puntajes exigidos por "Medicina" en 700 # features\step_definitions\simulador.steps.ts:29
+    ✔ Y el puntaje de corte de "Medicina" es 882.3                                   # features\step_definitions\simulador.steps.ts:39
+    ✔ Cuando el estudiante simula su postulación a "Medicina"                        # features\step_definitions\simulador.steps.ts:43
+    ✔ Entonces el estado de la simulación es "not_enough"                            # features\step_definitions\simulador.steps.ts:59
+
+  Esquema del escenario: Resultado de la simulación según el puntaje ponderado       # features\simulador.feature:26
+    ✔ Dado que el estudiante tiene sesión iniciada                                   # features\step_definitions\comunes.steps.ts:7
+    ✔ Dado que el estudiante tiene todos los puntajes exigidos por "Medicina" en 950 # features\step_definitions\simulador.steps.ts:29
+    ✔ Y el puntaje de corte de "Medicina" es 882.3                                   # features\step_definitions\simulador.steps.ts:39
+    ✔ Cuando el estudiante simula su postulación a "Medicina"                        # features\step_definitions\simulador.steps.ts:43
+    ✔ Entonces el estado de la simulación es "success"                               # features\step_definitions\simulador.steps.ts:59
+
+  Escenario: Un puntaje ponderado igual al corte alcanza para postular                                     # features\simulador.feature:28
+    ✔ Dado que el estudiante tiene sesión iniciada                                                         # features\step_definitions\comunes.steps.ts:7
+    ✔ Dado que el estudiante tiene todos los puntajes exigidos por "Ingeniería Civil Informática" en 705.4 # features\step_definitions\simulador.steps.ts:29
+    ✔ Cuando el estudiante simula su postulación a "Ingeniería Civil Informática"                          # features\step_definitions\simulador.steps.ts:43
+    ✔ Entonces el estado de la simulación es "success"                                                     # features\step_definitions\simulador.steps.ts:59
+    ✔ Y el puntaje ponderado es 705.4                                                                      # features\step_definitions\simulador.steps.ts:64
+
+  Escenario: No se puede comparar con una carrera que no publica su corte             # features\simulador.feature:34
+    ✔ Dado que el estudiante tiene sesión iniciada                                    # features\step_definitions\comunes.steps.ts:7
+    ✔ Dado que el estudiante tiene todos los puntajes exigidos por "Agronomía" en 800 # features\step_definitions\simulador.steps.ts:29
+    ✔ Cuando el estudiante simula su postulación a "Agronomía"                        # features\step_definitions\simulador.steps.ts:43
+    ✔ Entonces el estado de la simulación es "cutoff_unavailable"                     # features\step_definitions\simulador.steps.ts:59
+
+  Escenario: Con Historia o Ciencias se usa el mayor de los dos puntajes  # features\simulador.feature:39
+    ✔ Dado que el estudiante tiene sesión iniciada                        # features\step_definitions\comunes.steps.ts:7
+    ✔ Dado que el estudiante tiene registrados los siguientes puntajes:   # features\step_definitions\puntajes.steps.ts:48
+        | factor     | puntaje |
+        | nem        | 1000    |
+        | ranking    | 1000    |
+        | lectora    | 1000    |
+        | matematica | 1000    |
+        | ciencias   | 800     |
+    ✔ Cuando el estudiante simula su postulación a "Ingeniería Comercial" # features\step_definitions\simulador.steps.ts:43
+    ✔ Entonces el estado de la simulación es "success"                    # features\step_definitions\simulador.steps.ts:59
+    ✔ Y el puntaje ponderado es 980                                       # features\step_definitions\simulador.steps.ts:64
+
+2 hooks (2 passed)
+36 scenarios (36 passed)
+182 steps (182 passed)
+0m 28.203s (0m 28.089s executing your code)
