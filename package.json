@@ -27,6 +27,8 @@
     "scrape": "nest build && node dist/scraper/run.js",
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
+    "test:integration:env": "docker compose up -d postgres",
+    "test:integration:full": "bash scripts/test-integration.sh",
     "test:cov:unit": "vitest run --project unit --coverage"
   },
   "dependencies": {
