@@ -132,7 +132,7 @@ function parsePage(page: PdfPage, university: UniversityKey): DemreOfferRow[] {
       .filter((i) => i.x > code.x + 10 && i.x < columns.place - 8)
       .map((i) => i.str)
       .join(' ')
-      .replace(/\s*\(\d+\)/g, '')
+      .replace(/\(\d+\)/g, '')
       .replace(/\s+/g, ' ')
       .trim();
     const place = sorted

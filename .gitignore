@@ -26,3 +26,6 @@ lerna-debug.log*
 
 # Cobertura de pruebas
 coverage/
+
+# Credenciales locales de SonarQube
+.sonar.local
