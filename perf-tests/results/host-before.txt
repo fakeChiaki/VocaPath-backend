@@ -1,0 +1,9 @@
+Fri Dec 11 03:07:07 HSP 2026
+vocapath-perf-db 0.04% 42.52MiB / 15.17GiB
+saas-local-smtp-1 0.00% 23.87MiB / 15.17GiB
+saas-local-worker-1 0.04% 14.78MiB / 15.17GiB
+saas-local-api-1 0.02% 23.89MiB / 15.17GiB
+saas-local-audit-1 0.28% 11.57MiB / 15.17GiB
+saas-local-gateway-1 0.01% 25.47MiB / 15.17GiB
+saas-local-n8n-1 0.25% 284.1MiB / 15.17GiB
+system cpu idle sample 22.8
