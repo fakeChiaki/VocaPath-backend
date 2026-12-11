@@ -1,0 +1,5 @@
+# Resultados crudos pesados y copias temporales
+results/**/raw.csv.gz
+.tmp/
+__pycache__/
+report/
