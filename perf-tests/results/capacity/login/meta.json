@@ -1,0 +1,11 @@
+{
+  "started": 1796969091.8761199,
+  "finished": 1796969113.3019524,
+  "exit_code": 0,
+  "env": {
+    "ENDPOINT": "POST /auth/login"
+  },
+  "api_env": {},
+  "db_query": "",
+  "entry": "dist/main.js"
+}

@@ -1,0 +1,22 @@
+ intentos | intentos_sin_puntaje | puntaje_distinto | respuestas_incompletas 
+----------+----------------------+------------------+------------------------
+    10322 |                 1733 |                0 |                      0
+(1 row)
+
+ refresh_tokens | tamano 
+----------------+--------
+          36453 | 11 MB
+(1 row)
+
+ es_ciencias | intentos | sin_puntaje_enlazado 
+-------------+----------+----------------------
+ f           |     6436 |                    0
+ t           |     3886 |                 1733
+(2 rows)
+
+ es_ciencias | ultimos_intentos | puntaje_no_refleja_el_ultimo 
+-------------+------------------+------------------------------
+ f           |             6436 |                            0
+ t           |             2153 |                            0
+(2 rows)
+

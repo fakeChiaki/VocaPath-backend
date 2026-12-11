@@ -1,0 +1,11 @@
+{
+  "started": 1796969041.4221494,
+  "finished": 1796969063.2281733,
+  "exit_code": 0,
+  "env": {
+    "ENDPOINT": "simulator"
+  },
+  "api_env": {},
+  "db_query": "",
+  "entry": "dist/main.js"
+}

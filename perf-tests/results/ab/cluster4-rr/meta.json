@@ -1,0 +1,12 @@
+{
+  "started": 1796971249.702037,
+  "finished": 1796971346.4765012,
+  "exit_code": 0,
+  "env": {},
+  "api_env": {
+    "PERF_PROBE_FILE": "",
+    "NODE_CLUSTER_SCHED_POLICY": "rr"
+  },
+  "db_query": "",
+  "entry": "perf-tests/.tmp/cluster4.mjs"
+}

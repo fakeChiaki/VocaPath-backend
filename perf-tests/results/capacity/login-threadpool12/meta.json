@@ -1,0 +1,13 @@
+{
+  "started": 1796969116.7724602,
+  "finished": 1796969138.3597882,
+  "exit_code": 0,
+  "env": {
+    "ENDPOINT": "POST /auth/login"
+  },
+  "api_env": {
+    "UV_THREADPOOL_SIZE": "12"
+  },
+  "db_query": "",
+  "entry": "dist/main.js"
+}

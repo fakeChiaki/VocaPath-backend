@@ -1,0 +1,11 @@
+{
+  "started": 1796969142.030887,
+  "finished": 1796969163.8659565,
+  "exit_code": 0,
+  "env": {
+    "ENDPOINT": "detail"
+  },
+  "api_env": {},
+  "db_query": "",
+  "entry": "perf-tests/.tmp/dist-pool30/main.js"
+}

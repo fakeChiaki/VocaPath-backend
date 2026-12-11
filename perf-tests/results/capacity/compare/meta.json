@@ -1,0 +1,11 @@
+{
+  "started": 1796969016.1278648,
+  "finished": 1796969037.9400566,
+  "exit_code": 0,
+  "env": {
+    "ENDPOINT": "compare"
+  },
+  "api_env": {},
+  "db_query": "",
+  "entry": "dist/main.js"
+}

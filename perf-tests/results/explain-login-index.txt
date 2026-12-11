@@ -1,0 +1,61 @@
+                                                QUERY PLAN                                                
+----------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.00..7.47 rows=1 width=146) (actual time=1.011..1.012 rows=1 loops=1)
+   Buffers: shared hit=67
+   ->  Seq Scan on users  (cost=0.00..112.00 rows=15 width=146) (actual time=1.009..1.009 rows=1 loops=1)
+         Filter: (lower(email) = 'perf2999@perf.vocapath.test'::text)
+         Rows Removed by Filter: 2998
+         Buffers: shared hit=67
+ Planning:
+   Buffers: shared hit=93
+ Planning Time: 0.640 ms
+ Execution Time: 1.081 ms
+(10 rows)
+
+BEGIN
+CREATE INDEX
+ANALYZE
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.28..8.30 rows=1 width=146) (actual time=0.040..0.041 rows=1 loops=1)
+   Buffers: shared hit=1 read=2
+   ->  Index Scan using tmp_users_lower_email on users  (cost=0.28..8.30 rows=1 width=146) (actual time=0.038..0.038 rows=1 loops=1)
+         Index Cond: (lower(email) = 'perf2999@perf.vocapath.test'::text)
+         Buffers: shared hit=1 read=2
+ Planning:
+   Buffers: shared hit=23 read=1
+ Planning Time: 0.330 ms
+ Execution Time: 0.073 ms
+(9 rows)
+
+ROLLBACK
+         tablename          |                 indexname                  
+----------------------------+--------------------------------------------
+ areas                      | areas_pkey
+ careers                    | careers_pkey
+ careers                    | careers_university_external_code_unique
+ paes_attempt_answers       | paes_attempt_answers_pkey
+ paes_attempts              | paes_attempts_pkey
+ paes_attempts              | paes_attempts_user_subject_mencion_unique
+ paes_dates                 | paes_dates_phase_title_unique
+ paes_dates                 | paes_dates_pkey
+ paes_questions             | paes_questions_pkey
+ paes_questions             | paes_questions_subject_mencion_text_unique
+ refresh_tokens             | refresh_tokens_pkey
+ refresh_tokens             | refresh_tokens_token_hash_idx
+ scrape_runs                | scrape_runs_pkey
+ universities               | universities_name_unique
+ universities               | universities_pkey
+ user_favorites             | user_favorites_user_id_career_id_pk
+ user_scores                | user_scores_pkey
+ user_scores                | user_scores_user_factor_unique
+ users                      | users_email_unique
+ users                      | users_pkey
+ vocational_attempt_answers | vocational_attempt_answers_pkey
+ vocational_attempts        | vocational_attempts_pkey
+ vocational_options         | vocational_options_pkey
+ vocational_options         | vocational_options_question_label_unique
+ vocational_questions       | vocational_questions_pkey
+ vocational_questions       | vocational_questions_text_unique
+(26 rows)
+

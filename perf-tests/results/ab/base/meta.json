@@ -1,0 +1,9 @@
+{
+  "started": 1796970764.6219935,
+  "finished": 1796970861.7629406,
+  "exit_code": 0,
+  "env": {},
+  "api_env": {},
+  "db_query": "",
+  "entry": "dist/main.js"
+}
