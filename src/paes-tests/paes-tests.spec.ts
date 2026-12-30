@@ -84,6 +84,13 @@ describe('PaesTestsService.submitAttempt', () => {
     await expect(build(bank).service.submitAttempt('user-1', foreign)).rejects.toThrow(BadRequestException);
   });
 
+  it('rechaza una alternativa que la pregunta no tiene, sin guardar el intento', async () => {
+    const { service, database } = build(bank, [], [{ id: 'attempt-1' }], []);
+
+    await expect(service.submitAttempt('user-1', dto([4, 0, 0, 0]))).rejects.toThrow('La alternativa seleccionada no existe');
+    expect(database.calls.map((c) => c[0])).toEqual(['select']);
+  });
+
   it('reemplaza el intento anterior de la misma materia antes de guardar el nuevo', async () => {
     const { service, database } = build(bank, [], [{ id: 'attempt-2' }], []);
 
