@@ -65,6 +65,10 @@ export class PaesTestsService {
     }
 
     const questionsById = new Map(canonicalQuestions.map((q) => [q.id, q]));
+    if (dto.answers.some((a) => a.selectedIndex >= questionsById.get(a.questionId)!.options.length)) {
+      throw new BadRequestException('La alternativa seleccionada no existe');
+    }
+
     const correctCount = dto.answers.filter((a) => questionsById.get(a.questionId)?.correctIndex === a.selectedIndex)
       .length;
     const totalCount = canonicalQuestions.length;
