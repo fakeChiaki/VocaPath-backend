@@ -22,7 +22,7 @@ describe('FavoritesService', () => {
 
     expect(careers.findById).toHaveBeenCalledWith('c1');
     expect(argsOf('values')![0]).toEqual({ userId: 'user-1', careerId: 'c1' });
-    expect(calls[0]).toContain('onConflictDoNothing');
+    expect(calls[1]).toContain('onConflictDoNothing');
   });
 
   const tenFavorites = Array.from({ length: 10 }, (_, i) => ({ careerId: `c${i + 1}` }));
