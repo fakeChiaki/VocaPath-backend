@@ -25,6 +25,22 @@ function computeScore(correctCount: number, totalCount: number) {
   return Math.round(450 + (correctCount / totalCount) * 550);
 }
 
+function buildReview(
+  answers: { questionId: string; selectedIndex: number }[],
+  questionsById: Map<string, typeof paesQuestions.$inferSelect>,
+) {
+  return answers.map((a) => {
+    const question = questionsById.get(a.questionId)!;
+    return {
+      questionId: question.id,
+      text: question.text,
+      options: question.options,
+      correctIndex: question.correctIndex,
+      selectedIndex: a.selectedIndex,
+    };
+  });
+}
+
 @Injectable()
 export class PaesTestsService {
   constructor(
@@ -115,16 +131,7 @@ export class PaesTestsService {
       score,
       correctCount,
       totalCount,
-      review: dto.answers.map((a) => {
-        const question = questionsById.get(a.questionId)!;
-        return {
-          questionId: question.id,
-          text: question.text,
-          options: question.options,
-          correctIndex: question.correctIndex,
-          selectedIndex: a.selectedIndex,
-        };
-      }),
+      review: buildReview(dto.answers, questionsById),
     };
   }
 
@@ -161,16 +168,7 @@ export class PaesTestsService {
       correctCount: attempt.correctCount,
       totalCount: attempt.totalCount,
       createdAt: attempt.createdAt,
-      review: answers.map((a) => {
-        const question = questionsById.get(a.questionId)!;
-        return {
-          questionId: question.id,
-          text: question.text,
-          options: question.options,
-          correctIndex: question.correctIndex,
-          selectedIndex: a.selectedIndex,
-        };
-      }),
+      review: buildReview(answers, questionsById),
     };
   }
 }
