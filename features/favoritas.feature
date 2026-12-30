@@ -22,3 +22,16 @@ Característica: Gestionar Carreras Favoritas (UC11)
     Dado que el estudiante tiene sesión iniciada
     Cuando el estudiante marca una carrera inexistente como favorita
     Entonces el sistema responde con un código 404
+
+  Escenario: No se pueden marcar más de 10 carreras favoritas
+    Dado que el estudiante tiene sesión iniciada
+    Y el estudiante ya tiene 10 carreras favoritas
+    Cuando el estudiante marca "Medicina" como favorita
+    Entonces el sistema responde con un código 409
+    Y el mensaje de error es "Puedes marcar como máximo 10 carreras favoritas"
+
+  Escenario: Al llegar al límite, volver a marcar una favorita no da error
+    Dado que el estudiante tiene sesión iniciada
+    Y el estudiante ya tiene 10 carreras favoritas
+    Cuando el estudiante vuelve a marcar una de sus favoritas
+    Entonces el sistema responde con un código 201

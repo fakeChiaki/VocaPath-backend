@@ -97,3 +97,22 @@ export async function seedCatalog(db: TestDb) {
 
   return { careers: Object.fromEntries(careers.map((c) => [c.name, c])) };
 }
+
+/** Carreras de relleno para probar límites por usuario. */
+export async function addCareers(db: TestDb, count: number) {
+  const [university] = await db.select().from(schema.universities).limit(1);
+  return db
+    .insert(schema.careers)
+    .values(
+      Array.from({ length: count }, (_, index) => ({
+        universityId: university.id,
+        externalCode: String(20000 + index),
+        name: `Carrera de relleno ${index + 1}`,
+        vacantes: 50,
+        cutoffScore: null,
+        weights: weights({ nem: 100 }),
+        sourceUrl: 'https://example.test/fuente',
+      })),
+    )
+    .returning();
+}

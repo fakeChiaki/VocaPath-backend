@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { Given, Then, When } from '@cucumber/cucumber';
+import { addCareers, openTestDb } from '../../test/support/factories.js';
 import type { VocaPathWorld } from '../support/world.js';
 
 const UNKNOWN_CAREER = '00000000-0000-4000-8000-000000000000';
@@ -60,4 +61,22 @@ Then('{string} ya no aparece en el listado de favoritas', async function (this: 
 
 When('el estudiante marca una carrera inexistente como favorita', async function (this: VocaPathWorld) {
   await this.call('post', `/favorites/${UNKNOWN_CAREER}`);
+});
+
+Given('el estudiante ya tiene {int} carreras favoritas', async function (this: VocaPathWorld, count: number) {
+  const { db, close } = openTestDb();
+  const careers = await addCareers(db, count);
+  await close();
+  for (const career of careers) {
+    assert.equal((await this.call('post', `/favorites/${career.id}`)).status, 201);
+  }
+  this.memory.set('careerId', careers[0].id);
+});
+
+When('el estudiante marca {string} como favorita', async function (this: VocaPathWorld, name: string) {
+  await this.call('post', `/favorites/${await this.careerId(name)}`);
+});
+
+When('el estudiante vuelve a marcar una de sus favoritas', async function (this: VocaPathWorld) {
+  await this.call('post', `/favorites/${this.memory.get('careerId')}`);
 });

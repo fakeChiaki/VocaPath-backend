@@ -25,6 +25,23 @@ describe('FavoritesService', () => {
     expect(calls[0]).toContain('onConflictDoNothing');
   });
 
+  const tenFavorites = Array.from({ length: 10 }, (_, i) => ({ careerId: `c${i + 1}` }));
+
+  it('add rechaza una carrera nueva cuando ya hay 10 favoritas', async () => {
+    const { db, argsOf } = fakeDb(tenFavorites);
+
+    const add = new FavoritesService(db, careers as unknown as CareersService).add('user-1', 'c11');
+
+    await expect(add).rejects.toThrow('Puedes marcar como máximo 10 carreras favoritas');
+    expect(argsOf('values')).toBeUndefined();
+  });
+
+  it('add acepta volver a marcar una favorita aunque ya haya 10', async () => {
+    const { db } = fakeDb(tenFavorites);
+
+    await expect(new FavoritesService(db, careers as unknown as CareersService).add('user-1', 'c1')).resolves.toBeUndefined();
+  });
+
   it('remove borra la favorita del usuario', async () => {
     const { db, calls } = fakeDb();
 
