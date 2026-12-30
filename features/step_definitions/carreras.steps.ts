@@ -80,3 +80,16 @@ When('el estudiante marca {string} como favorita', async function (this: VocaPat
 When('el estudiante vuelve a marcar una de sus favoritas', async function (this: VocaPathWorld) {
   await this.call('post', `/favorites/${this.memory.get('careerId')}`);
 });
+
+function cutoffDifference(world: VocaPathWorld, name: string) {
+  return (world.response.body as { name: string; cutoffDifference?: number | null }[]).find((c) => c.name === name)!
+    .cutoffDifference;
+}
+
+Then('{string} tiene una diferencia de corte de {float}', function (this: VocaPathWorld, name: string, difference: number) {
+  assert.equal(cutoffDifference(this, name), difference);
+});
+
+Then('{string} no informa diferencia de corte', function (this: VocaPathWorld, name: string) {
+  assert.equal(cutoffDifference(this, name), null);
+});

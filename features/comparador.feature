@@ -19,3 +19,14 @@ Característica: Comparar Carreras (UC10)
     Cuando solicita comparar la carrera "Medicina" de "UFRO" con la carrera "Ingeniería Comercial" de "UCT"
     Entonces el sistema responde con un código 200
     Y la respuesta contiene exactamente 2 carreras
+
+  Escenario: La comparación informa la diferencia entre los puntajes de corte
+    Dado que el estudiante tiene sesión iniciada
+    Cuando solicita comparar la carrera "Medicina" de "UFRO" con la carrera "Ingeniería Comercial" de "UCT"
+    Entonces "Medicina" tiene una diferencia de corte de 232.3
+    Y "Ingeniería Comercial" tiene una diferencia de corte de -232.3
+
+  Escenario: No hay diferencia de corte si una carrera no publica su puntaje
+    Dado que el estudiante tiene sesión iniciada
+    Cuando solicita comparar la carrera "Medicina" de "UFRO" con la carrera "Agronomía" de "UMayor"
+    Entonces "Medicina" no informa diferencia de corte
