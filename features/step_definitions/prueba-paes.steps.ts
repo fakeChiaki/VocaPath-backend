@@ -98,3 +98,12 @@ async function login(world: VocaPathWorld) {
   assert.equal((await world.register('Estudiante', email, 'password123')).status, 201);
   assert.equal((await world.login(email, 'password123')).status, 200);
 }
+
+When(
+  'el estudiante envía la prueba de {string} eligiendo una alternativa que no existe',
+  async function (this: VocaPathWorld, subject: string) {
+    const questions = await questionsOf(this, subject);
+    const answers = questions.map((q) => ({ questionId: q.id, selectedIndex: 4 }));
+    await this.call('post', '/paes-tests/attempts', { subject, answers });
+  },
+);

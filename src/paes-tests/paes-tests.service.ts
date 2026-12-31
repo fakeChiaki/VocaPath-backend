@@ -25,6 +25,22 @@ function computeScore(correctCount: number, totalCount: number) {
   return Math.round(450 + (correctCount / totalCount) * 550);
 }
 
+function buildReview(
+  answers: { questionId: string; selectedIndex: number }[],
+  questionsById: Map<string, typeof paesQuestions.$inferSelect>,
+) {
+  return answers.map((a) => {
+    const question = questionsById.get(a.questionId)!;
+    return {
+      questionId: question.id,
+      text: question.text,
+      options: question.options,
+      correctIndex: question.correctIndex,
+      selectedIndex: a.selectedIndex,
+    };
+  });
+}
+
 @Injectable()
 export class PaesTestsService {
   constructor(
@@ -65,6 +81,10 @@ export class PaesTestsService {
     }
 
     const questionsById = new Map(canonicalQuestions.map((q) => [q.id, q]));
+    if (dto.answers.some((a) => a.selectedIndex >= questionsById.get(a.questionId)!.options.length)) {
+      throw new BadRequestException('La alternativa seleccionada no existe');
+    }
+
     const correctCount = dto.answers.filter((a) => questionsById.get(a.questionId)?.correctIndex === a.selectedIndex)
       .length;
     const totalCount = canonicalQuestions.length;
@@ -111,16 +131,7 @@ export class PaesTestsService {
       score,
       correctCount,
       totalCount,
-      review: dto.answers.map((a) => {
-        const question = questionsById.get(a.questionId)!;
-        return {
-          questionId: question.id,
-          text: question.text,
-          options: question.options,
-          correctIndex: question.correctIndex,
-          selectedIndex: a.selectedIndex,
-        };
-      }),
+      review: buildReview(dto.answers, questionsById),
     };
   }
 
@@ -157,16 +168,7 @@ export class PaesTestsService {
       correctCount: attempt.correctCount,
       totalCount: attempt.totalCount,
       createdAt: attempt.createdAt,
-      review: answers.map((a) => {
-        const question = questionsById.get(a.questionId)!;
-        return {
-          questionId: question.id,
-          text: question.text,
-          options: question.options,
-          correctIndex: question.correctIndex,
-          selectedIndex: a.selectedIndex,
-        };
-      }),
+      review: buildReview(answers, questionsById),
     };
   }
 }

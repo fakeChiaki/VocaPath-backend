@@ -3,9 +3,12 @@ import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { UsersService } from '../../users/users.service.js';
+import { toSafeUser } from '../to-safe-user.js';
 import type { JwtPayload } from '../types/jwt-payload.interface.js';
 
+/* v8 ignore start -- rama de metadatos del compilador */
 @Injectable()
+/* v8 ignore stop */
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
     configService: ConfigService,
@@ -24,7 +27,6 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       throw new UnauthorizedException('Usuario no encontrado');
     }
 
-    const { passwordHash: _passwordHash, ...safeUser } = user;
-    return safeUser;
+    return toSafeUser(user);
   }
 }

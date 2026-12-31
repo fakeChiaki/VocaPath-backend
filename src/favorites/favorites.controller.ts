@@ -3,7 +3,9 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import type { AuthenticatedUser } from '../auth/types/authenticated-user.interface.js';
 import { FavoritesService } from './favorites.service.js';
 
+/* v8 ignore start -- rama de metadatos del compilador */
 @Controller('favorites')
+/* v8 ignore stop */
 export class FavoritesController {
   constructor(private readonly favoritesService: FavoritesService) {}
 

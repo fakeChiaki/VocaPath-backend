@@ -31,3 +31,13 @@ Característica: Registrarse (UC01)
       | A      | ok@test.com  | password123 |
       | Ana    | no-es-correo | password123 |
       | Ana    | ok@test.com  | corta       |
+
+  Esquema del escenario: La contraseña debe combinar letras y números
+    Cuando el visitante se registra con nombre "Ana", correo "ana@test.com" y contraseña "<contrasena>"
+    Entonces el sistema responde con un código 400
+    Y el mensaje de error es "La contraseña debe incluir al menos una letra y un número"
+
+    Ejemplos:
+      | contrasena      |
+      | solamenteletras |
+      | 1234567890      |

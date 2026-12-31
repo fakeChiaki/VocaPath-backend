@@ -2,7 +2,9 @@ import { BadRequestException, Controller, Get, Param, ParseUUIDPipe, Query } fro
 import { isUUID } from 'class-validator';
 import { CareersService } from './careers.service.js';
 
+/* v8 ignore start -- rama de metadatos del compilador */
 @Controller('careers')
+/* v8 ignore stop */
 export class CareersController {
   constructor(private readonly careersService: CareersService) {}
 

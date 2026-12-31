@@ -25,7 +25,9 @@ function parseMencion(value: string | undefined): MencionCiencias {
   return mencion as MencionCiencias;
 }
 
+/* v8 ignore start -- rama de metadatos del compilador */
 @Controller('paes-tests')
+/* v8 ignore stop */
 export class PaesTestsController {
   constructor(private readonly paesTestsService: PaesTestsService) {}
 

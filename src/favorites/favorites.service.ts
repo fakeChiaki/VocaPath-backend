@@ -1,9 +1,11 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { ConflictException, Inject, Injectable } from '@nestjs/common';
 import { and, eq } from 'drizzle-orm';
 import { CareersService } from '../careers/careers.service.js';
 import { DRIZZLE_CLIENT } from '../database/database.constants.js';
 import type { DrizzleDb } from '../database/database.types.js';
 import { userFavorites } from '../database/schema/index.js';
+
+const MAX_FAVORITES = 10;
 
 @Injectable()
 export class FavoritesService {
@@ -13,16 +15,20 @@ export class FavoritesService {
   ) {}
 
   async findAll(userId: string) {
-    const favorites = await this.db
-      .select({ careerId: userFavorites.careerId })
-      .from(userFavorites)
-      .where(eq(userFavorites.userId, userId));
+    const favoriteIds = await this.findIds(userId);
 
-    return this.careersService.findByIds(favorites.map((f) => f.careerId));
+    return this.careersService.findByIds(favoriteIds);
   }
 
   async add(userId: string, careerId: string) {
     await this.careersService.findById(careerId);
+
+    // shortcut: dos altas simultáneas pueden superar el límite; bloquear por usuario si llega a importar.
+    const favoriteIds = await this.findIds(userId);
+    if (favoriteIds.length >= MAX_FAVORITES && !favoriteIds.includes(careerId)) {
+      throw new ConflictException(`Puedes marcar como máximo ${MAX_FAVORITES} carreras favoritas`);
+    }
+
     await this.db.insert(userFavorites).values({ userId, careerId }).onConflictDoNothing();
   }
 
@@ -30,5 +36,13 @@ export class FavoritesService {
     await this.db
       .delete(userFavorites)
       .where(and(eq(userFavorites.userId, userId), eq(userFavorites.careerId, careerId)));
+  }
+
+  private async findIds(userId: string) {
+    const rows = await this.db
+      .select({ careerId: userFavorites.careerId })
+      .from(userFavorites)
+      .where(eq(userFavorites.userId, userId));
+    return rows.map((row) => row.careerId);
   }
 }

@@ -25,3 +25,10 @@ Característica: Rendir Prueba Tipo PAES (UC05)
     Entonces el sistema responde con un código 201
     Y el puntaje calculado es 1000
     Y solo existe un intento de "lectora" para ese estudiante en la base de datos
+
+  Escenario: No se acepta una alternativa que la pregunta no tiene
+    Dado que el estudiante tiene sesión iniciada
+    Cuando el estudiante envía la prueba de "lectora" eligiendo una alternativa que no existe
+    Entonces el sistema responde con un código 400
+    Y el mensaje de error es "La alternativa seleccionada no existe"
+    Y ya no existe un intento de "lectora" para ese estudiante

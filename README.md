@@ -97,18 +97,33 @@ Hay tres niveles de pruebas. Las de integración y las BDD usan una base **Postg
 | Nivel | Comando | Qué prueba | Dónde está |
 |---|---|---|---|
 | Unitarias | `pnpm run test:unit` | Servicios, controladores, guard y estrategias de forma aislada (la base de datos se reemplaza por un doble: `test/support/fake-db.ts`) | `src/**/*.spec.ts` |
-| Integración | `pnpm run test:integration` | La aplicación completa de Nest con supertest y Postgres real: flujo de autenticación y flujo de puntajes, prueba PAES, simulador, favoritas y comparador | `test/integration/*.int-spec.ts` |
+| Integración | `pnpm run test:integration` | La aplicación completa de Nest con supertest y Postgres real: autenticación y sesiones, puntajes, prueba PAES, simulador, favoritas, comparador y scraper DEMRE | `test/integration/*.int-spec.ts` |
 | BDD | `pnpm run test:bdd` | Escenarios Gherkin de 8 casos de uso, con glue code que llama a la API real | `features/*.feature` y `features/step_definitions/` |
 
 Cobertura: `pnpm run test:cov:unit` mide solo las unitarias y `pnpm run test:cov` suma unitarias e integración. Ambos generan `coverage/lcov.info` y un reporte HTML en `coverage/index.html`. El umbral es 70 % (líneas, ramas, funciones y sentencias) y la corrida falla si baja.
 
 ### Casos de uso cubiertos
 
-La cobertura se mide sobre los módulos de los casos de uso implementados con BDD y TDD (8 de 12, el 67 %): UC01 Registrarse, UC02 Iniciar sesión, UC03 Cerrar sesión, UC05 Rendir prueba tipo PAES, UC06 Revisar puntajes, UC10 Comparar carreras, UC11 Gestionar favoritas y UC12 Simular postulación. Es decir `auth`, `users`, `scores`, `paes-tests`, `careers`, `favorites` y `simulator`. Quedan fuera de la medición los scrapers, el test vocacional, las fechas PAES y las universidades, además de los archivos sin lógica propia (módulos de Nest, DTO, tipos y decoradores).
+La cobertura se mide sobre los módulos de los casos de uso implementados con BDD (8 de 12, el 67 %; 6 de 12 además con TDD): UC01 Registrarse, UC02 Iniciar sesión, UC03 Cerrar sesión, UC05 Rendir prueba tipo PAES, UC06 Revisar puntajes, UC10 Comparar carreras, UC11 Gestionar favoritas y UC12 Simular postulación. Es decir `auth`, `users`, `scores`, `paes-tests`, `careers`, `favorites` y `simulator`. Quedan fuera de la medición los scrapers, el test vocacional, las fechas PAES y las universidades, además de los archivos sin lógica propia (módulos de Nest, DTO, tipos y decoradores).
+
+### Ciclos TDD
+
+6 de 12 casos de uso (50 %). Los ciclos 3 a 6 y los refactors de los ciclos 2 y 4 se hicieron después de la revisión del Avance 2.
+
+| Ciclo | Caso de uso y cambio | Rojo (`test`) | Verde (`feat`) | Refactor |
+|---|---|---|---|---|
+| 1 | UC12: desglose ponderado del simulador | `c9b87ed` | `aa99289` | `a4bf34c` |
+| 2 | UC02: perfil del usuario (`/auth/me`) | `6418383` | `66ea6fd` | `c6bc3f6` |
+| 3 | UC11: máximo 10 favoritas | `e616003` | `c42cbe6` | `b6b17e9` |
+| 4 | UC01: contraseña con letra y número | `4e60651` | `7390038` | `9fe397b` |
+| 5 | UC05: alternativa inexistente | `e8861d7` | `7c79831` | `732c18d` |
+| 6 | UC10: diferencia de puntaje de corte | `12ed0c6` | `212b734` | `1ea7de5` |
 
 ### Evidencia
 
-En `docs/evidence/` están las salidas guardadas de cada etapa: el estado rojo y verde del BDD, los dos ciclos TDD (rojo y verde de cada uno), la cobertura unitaria, las pruebas de integración y el resumen de SonarQube. El orden de los commits (`test`, `feat`, `refactor`) también queda en `git log`.
+Cifras actuales: 139 pruebas de Vitest (112 unitarias y 27 de integración) y 46 escenarios BDD, todos en verde.
+
+En `docs/evidence/` están las salidas guardadas: BDD (rojo y verde), las fases de cada ciclo TDD (`tdd-N-*.txt`), la cobertura unitaria y total, las pruebas de integración y SonarQube (resumen y capturas).
 
 ## Calidad con SonarQube
 
@@ -129,4 +144,4 @@ MSYS_NO_PATHCONV=1 docker run --rm \
   -v "$(pwd -W):/usr/src" sonarsource/sonar-scanner-cli
 ```
 
-La configuración del análisis está en `sonar-project.properties`: se analiza todo `src`, y la cobertura se exige sobre el ámbito implementado (las exclusiones están comentadas ahí). El último resultado, con los hallazgos corregidos, está resumido en `docs/evidence/sonar-resumen.md`.
+La configuración del análisis está en `sonar-project.properties`: se analiza todo `src`, y la cobertura se exige sobre el ámbito implementado (las exclusiones están comentadas ahí). El último resultado, incluido el código nuevo del Avance 2 (proyecto `Vocapath-milestone-2`), está en `docs/evidence/sonar-resumen.md`.

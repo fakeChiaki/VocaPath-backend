@@ -52,6 +52,18 @@ describe('CareersService', () => {
     await expect(new CareersService(fakeDb([{ id: A }]).db).compare([A, B])).rejects.toThrow(NotFoundException);
   });
 
+  it('compare informa la diferencia de puntaje de corte de cada carrera respecto de la otra', async () => {
+    const service = new CareersService(fakeDb([{ id: A, cutoffScore: 882.3 }, { id: B, cutoffScore: 650 }]).db);
+
+    expect((await service.compare([A, B])).map((c) => c.cutoffDifference)).toEqual([232.3, -232.3]);
+  });
+
+  it('compare no informa diferencia si falta un puntaje de corte', async () => {
+    const service = new CareersService(fakeDb([{ id: A, cutoffScore: 882.3 }, { id: B, cutoffScore: null }]).db);
+
+    expect((await service.compare([A, B])).map((c) => c.cutoffDifference)).toEqual([null, null]);
+  });
+
   it('compare ignora ids repetidos', async () => {
     const service = new CareersService(fakeDb([{ id: A }]).db);
 
