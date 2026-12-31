@@ -121,7 +121,7 @@ La cobertura se mide sobre los módulos de los casos de uso implementados con BD
 
 ### Evidencia
 
-Cifras actuales: 139 pruebas de Vitest (112 unitarias y 27 de integración) y 46 escenarios BDD, todos en verde.
+Cifras actuales: 140 pruebas de Vitest (113 unitarias y 27 de integración) y 46 escenarios BDD, todos en verde.
 
 En `docs/evidence/` están las salidas guardadas: BDD (rojo y verde), las fases de cada ciclo TDD (`tdd-N-*.txt`), la cobertura unitaria y total, las pruebas de integración y SonarQube (resumen y capturas).
 

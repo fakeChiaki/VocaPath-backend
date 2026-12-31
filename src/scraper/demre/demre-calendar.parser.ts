@@ -79,7 +79,7 @@ function label(start: string, end: string) {
   return `${d1} de ${MONTHS[m1 - 1]}${y1 === y2 ? '' : ` de ${y1}`} al ${d2} de ${MONTHS[m2 - 1]} de ${y2}`;
 }
 
-function status(start: string, end: string, today: string): PaesDate['status'] {
+export function dateStatus(start: string, end: string, today: string): PaesDate['status'] {
   if (end < today) return 'Finalizado';
   const soon = new Date(`${today}T00:00:00Z`);
   soon.setUTCDate(soon.getUTCDate() + 45);
@@ -104,7 +104,7 @@ export function buildPaesDates(events: CalendarEvent[], today: string) {
         dateStart: start.date,
         dateEnd: end.date,
         dateLabel: label(start.date, end.date),
-        status: status(start.date, end.date, today),
+        status: dateStatus(start.date, end.date, today),
       }),
     );
   }
