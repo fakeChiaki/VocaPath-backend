@@ -83,6 +83,14 @@ export class CareersService {
     if (results.length !== uniqueIds.length) {
       throw new NotFoundException('Una o más carreras no fueron encontradas');
     }
-    return uniqueIds.map((id) => results.find((career) => career.id === id)!);
+    const ordered = uniqueIds.map((id) => results.find((career) => career.id === id)!);
+    return ordered.map((career, index) => {
+      const other = ordered[1 - index]?.cutoffScore;
+      return {
+        ...career,
+        cutoffDifference:
+          career.cutoffScore == null || other == null ? null : Math.round((career.cutoffScore - other) * 10) / 10,
+      };
+    });
   }
 }
