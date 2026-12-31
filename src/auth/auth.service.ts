@@ -9,6 +9,7 @@ import type { DrizzleDb } from '../database/database.types.js';
 import { refreshTokens } from '../database/schema/index.js';
 import { UsersService } from '../users/users.service.js';
 import { RegisterDto } from './dto/register.dto.js';
+import { toSafeUser } from './to-safe-user.js';
 import type { JwtPayload } from './types/jwt-payload.interface.js';
 
 const SALT_ROUNDS = 10;
@@ -48,8 +49,7 @@ export class AuthService {
       throw error;
     }
 
-    const { passwordHash: _passwordHash, ...safeUser } = user;
-    return safeUser;
+    return toSafeUser(user);
   }
 
   async validateUser(email: string, password: string) {
@@ -63,8 +63,7 @@ export class AuthService {
       throw new UnauthorizedException('Credenciales inválidas');
     }
 
-    const { passwordHash: _passwordHash, ...safeUser } = user;
-    return safeUser;
+    return toSafeUser(user);
   }
 
   async login(user: { id: string; email: string }) {
