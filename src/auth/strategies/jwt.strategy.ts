@@ -6,7 +6,9 @@ import { UsersService } from '../../users/users.service.js';
 import { toSafeUser } from '../to-safe-user.js';
 import type { JwtPayload } from '../types/jwt-payload.interface.js';
 
+/* v8 ignore start -- rama de metadatos del compilador */
 @Injectable()
+/* v8 ignore stop */
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
     configService: ConfigService,

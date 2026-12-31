@@ -21,7 +21,9 @@ import type { AuthenticatedUser } from './types/authenticated-user.interface.js'
 const REFRESH_TOKEN_COOKIE = 'refresh_token';
 const REFRESH_TOKEN_COOKIE_PATH = '/auth';
 
+/* v8 ignore start -- rama de metadatos del compilador */
 @Controller('auth')
+/* v8 ignore stop */
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 

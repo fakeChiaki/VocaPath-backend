@@ -49,6 +49,16 @@ describe('SimulatorService.simulate: desglose ponderado', () => {
     expect(result.breakdown).toHaveLength(5);
   });
 
+  it('informa que falta Historia o Ciencias cuando no hay puntaje en ninguna de las dos', async () => {
+    const weights: Weights = { nem: 90, historia: 10, ciencias: 10, historiaOCiencias: true };
+    const service = buildService({ cutoffScore: 650, weights }, { nem: 800 });
+
+    const result = await service.simulate('user-1', 'career-1');
+
+    expect(result.status).toBe('missing_scores');
+    expect(result.missingAnyOf).toEqual(['historia', 'ciencias']);
+  });
+
   it('no entrega desglose cuando faltan puntajes', async () => {
     const service = buildService({ cutoffScore: 882.3, weights: MEDICINA }, { nem: 800 });
 

@@ -12,7 +12,9 @@ function parseFactor(value: string): ScoreFactor {
   return value as ScoreFactor;
 }
 
+/* v8 ignore start -- rama de metadatos del compilador */
 @Controller('scores')
+/* v8 ignore stop */
 export class ScoresController {
   constructor(private readonly scoresService: ScoresService) {}
 

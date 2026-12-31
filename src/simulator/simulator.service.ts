@@ -4,7 +4,9 @@ import type { ScoreFactor } from '../database/schema/index.js';
 import { ScoresService } from '../scores/scores.service.js';
 import { bestOfHistoriaCiencias, buildBreakdown, requiredFactors, type BreakdownRow } from './breakdown.js';
 
+/* v8 ignore start -- rama de metadatos del compilador */
 @Injectable()
+/* v8 ignore stop */
 export class SimulatorService {
   constructor(
     private readonly careersService: CareersService,
