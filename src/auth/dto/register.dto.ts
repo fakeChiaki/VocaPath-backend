@@ -15,7 +15,7 @@ export class RegisterDto {
   @IsString()
   @MinLength(8)
   @MaxLength(72)
-  @Matches(/(?=.*\p{L})(?=.*\d)/u, { message: 'La contraseña debe incluir al menos una letra y un número' })
+  @Matches(/^(?=\P{L}*\p{L})(?=\D*\d)/u, { message: 'La contraseña debe incluir al menos una letra y un número' })
   password: string;
 
   @IsString()
