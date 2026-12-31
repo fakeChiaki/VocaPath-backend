@@ -9,6 +9,10 @@ export interface FindCareersFilters {
   search?: string;
 }
 
+function cutoffDifference(own: number | null, other: number | null | undefined) {
+  return own == null || other == null ? null : Math.round((own - other) * 10) / 10;
+}
+
 @Injectable()
 export class CareersService {
   constructor(@Inject(DRIZZLE_CLIENT) private readonly db: DrizzleDb) {}
@@ -84,13 +88,9 @@ export class CareersService {
       throw new NotFoundException('Una o más carreras no fueron encontradas');
     }
     const ordered = uniqueIds.map((id) => results.find((career) => career.id === id)!);
-    return ordered.map((career, index) => {
-      const other = ordered[1 - index]?.cutoffScore;
-      return {
-        ...career,
-        cutoffDifference:
-          career.cutoffScore == null || other == null ? null : Math.round((career.cutoffScore - other) * 10) / 10,
-      };
-    });
+    return ordered.map((career, index) => ({
+      ...career,
+      cutoffDifference: cutoffDifference(career.cutoffScore, ordered[1 - index]?.cutoffScore),
+    }));
   }
 }
