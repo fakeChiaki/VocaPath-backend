@@ -1,6 +1,6 @@
 Comando: pnpm run test:bdd (features Gherkin + glue code)
 
-$ tsx node_modules/@cucumber/cucumber/bin/cucumber.js
+$ nest build && tsx node_modules/@cucumber/cucumber/bin/cucumber.js
 
 Característica: Cerrar Sesión (UC03)
 
@@ -28,40 +28,64 @@ Característica: Comparar Carreras (UC10)
 
   Esquema del escenario: Validación de la cantidad de carreras a comparar # features\comparador.feature:14
     ✔ Dado que el estudiante tiene sesión iniciada                        # features\step_definitions\comunes.steps.ts:7
-    ✔ Cuando solicita comparar las carreras "un-solo-id"                  # features\step_definitions\carreras.steps.ts:13
+    ✔ Cuando solicita comparar las carreras "un-solo-id"                  # features\step_definitions\carreras.steps.ts:14
     ✔ Entonces el sistema responde con un código 400                      # features\step_definitions\comunes.steps.ts:15
 
   Esquema del escenario: Validación de la cantidad de carreras a comparar # features\comparador.feature:15
     ✔ Dado que el estudiante tiene sesión iniciada                        # features\step_definitions\comunes.steps.ts:7
-    ✔ Cuando solicita comparar las carreras "mismo-id,mismo-id"           # features\step_definitions\carreras.steps.ts:13
+    ✔ Cuando solicita comparar las carreras "mismo-id,mismo-id"           # features\step_definitions\carreras.steps.ts:14
     ✔ Entonces el sistema responde con un código 400                      # features\step_definitions\comunes.steps.ts:15
 
   Escenario: Comparación exitosa de dos carreras de universidades distintas                                   # features\comparador.feature:17
     ✔ Dado que el estudiante tiene sesión iniciada                                                            # features\step_definitions\comunes.steps.ts:7
-    ✔ Cuando solicita comparar la carrera "Medicina" de "UFRO" con la carrera "Ingeniería Comercial" de "UCT" # features\step_definitions\carreras.steps.ts:17
+    ✔ Cuando solicita comparar la carrera "Medicina" de "UFRO" con la carrera "Ingeniería Comercial" de "UCT" # features\step_definitions\carreras.steps.ts:18
     ✔ Entonces el sistema responde con un código 200                                                          # features\step_definitions\comunes.steps.ts:15
-    ✔ Y la respuesta contiene exactamente 2 carreras                                                          # features\step_definitions\carreras.steps.ts:25
+    ✔ Y la respuesta contiene exactamente 2 carreras                                                          # features\step_definitions\carreras.steps.ts:26
+
+  Escenario: La comparación informa la diferencia entre los puntajes de corte                                 # features\comparador.feature:23
+    ✔ Dado que el estudiante tiene sesión iniciada                                                            # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando solicita comparar la carrera "Medicina" de "UFRO" con la carrera "Ingeniería Comercial" de "UCT" # features\step_definitions\carreras.steps.ts:18
+    ✔ Entonces "Medicina" tiene una diferencia de corte de 232.3                                              # features\step_definitions\carreras.steps.ts:89
+    ✔ Y "Ingeniería Comercial" tiene una diferencia de corte de -232.3                                        # features\step_definitions\carreras.steps.ts:89
+
+  Escenario: No hay diferencia de corte si una carrera no publica su puntaje                          # features\comparador.feature:29
+    ✔ Dado que el estudiante tiene sesión iniciada                                                    # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando solicita comparar la carrera "Medicina" de "UFRO" con la carrera "Agronomía" de "UMayor" # features\step_definitions\carreras.steps.ts:18
+    ✔ Entonces "Medicina" no informa diferencia de corte                                              # features\step_definitions\carreras.steps.ts:93
 
 Característica: Gestionar Carreras Favoritas (UC11)
 
   Escenario: Marcar una carrera como favorita es una operación idempotente   # features\favoritas.feature:7
     ✔ Dado que el estudiante tiene sesión iniciada                           # features\step_definitions\comunes.steps.ts:7
-    ✔ Y la carrera "Medicina" no está marcada como favorita                  # features\step_definitions\carreras.steps.ts:29
-    ✔ Cuando el estudiante marca "Medicina" como favorita dos veces seguidas # features\step_definitions\carreras.steps.ts:39
-    ✔ Entonces ambas peticiones responden con un código 201                  # features\step_definitions\carreras.steps.ts:45
-    ✔ Y el listado de favoritas contiene "Medicina" una sola vez             # features\step_definitions\carreras.steps.ts:49
+    ✔ Y la carrera "Medicina" no está marcada como favorita                  # features\step_definitions\carreras.steps.ts:30
+    ✔ Cuando el estudiante marca "Medicina" como favorita dos veces seguidas # features\step_definitions\carreras.steps.ts:40
+    ✔ Entonces ambas peticiones responden con un código 201                  # features\step_definitions\carreras.steps.ts:46
+    ✔ Y el listado de favoritas contiene "Medicina" una sola vez             # features\step_definitions\carreras.steps.ts:50
 
   Escenario: Quitar una carrera de favoritas                # features\favoritas.feature:14
     ✔ Dado que el estudiante tiene sesión iniciada          # features\step_definitions\comunes.steps.ts:7
-    ✔ Y la carrera "Medicina" está marcada como favorita    # features\step_definitions\carreras.steps.ts:33
-    ✔ Cuando el estudiante la desmarca                      # features\step_definitions\carreras.steps.ts:53
+    ✔ Y la carrera "Medicina" está marcada como favorita    # features\step_definitions\carreras.steps.ts:34
+    ✔ Cuando el estudiante la desmarca                      # features\step_definitions\carreras.steps.ts:54
     ✔ Entonces el sistema responde con un código 204        # features\step_definitions\comunes.steps.ts:15
-    ✔ Y "Medicina" ya no aparece en el listado de favoritas # features\step_definitions\carreras.steps.ts:57
+    ✔ Y "Medicina" ya no aparece en el listado de favoritas # features\step_definitions\carreras.steps.ts:58
 
   Escenario: No se puede marcar una carrera que no existe              # features\favoritas.feature:21
     ✔ Dado que el estudiante tiene sesión iniciada                     # features\step_definitions\comunes.steps.ts:7
-    ✔ Cuando el estudiante marca una carrera inexistente como favorita # features\step_definitions\carreras.steps.ts:61
+    ✔ Cuando el estudiante marca una carrera inexistente como favorita # features\step_definitions\carreras.steps.ts:62
     ✔ Entonces el sistema responde con un código 404                   # features\step_definitions\comunes.steps.ts:15
+
+  Escenario: No se pueden marcar más de 10 carreras favoritas                    # features\favoritas.feature:26
+    ✔ Dado que el estudiante tiene sesión iniciada                               # features\step_definitions\comunes.steps.ts:7
+    ✔ Y el estudiante ya tiene 10 carreras favoritas                             # features\step_definitions\carreras.steps.ts:66
+    ✔ Cuando el estudiante marca "Medicina" como favorita                        # features\step_definitions\carreras.steps.ts:76
+    ✔ Entonces el sistema responde con un código 409                             # features\step_definitions\comunes.steps.ts:15
+    ✔ Y el mensaje de error es "Puedes marcar como máximo 10 carreras favoritas" # features\step_definitions\comunes.steps.ts:19
+
+  Escenario: Al llegar al límite, volver a marcar una favorita no da error # features\favoritas.feature:33
+    ✔ Dado que el estudiante tiene sesión iniciada                         # features\step_definitions\comunes.steps.ts:7
+    ✔ Y el estudiante ya tiene 10 carreras favoritas                       # features\step_definitions\carreras.steps.ts:66
+    ✔ Cuando el estudiante vuelve a marcar una de sus favoritas            # features\step_definitions\carreras.steps.ts:80
+    ✔ Entonces el sistema responde con un código 201                       # features\step_definitions\comunes.steps.ts:15
 
 Característica: Iniciar Sesión (UC02)
 
@@ -89,7 +113,19 @@ Característica: Iniciar Sesión (UC02)
     ✔ Cuando el estudiante envía el correo " SEBA@Test.com " y la contraseña "password123"        # features\step_definitions\autenticacion.steps.ts:48
     ✔ Entonces el sistema responde con un código 200                                              # features\step_definitions\comunes.steps.ts:15
 
-  Escenario: Las rutas protegidas exigen un access token válido      # features\inicio-sesion.feature:30
+  Escenario: El estudiante con sesión iniciada consulta su perfil                                 # features\inicio-sesion.feature:30
+    ✔ Dado que existe una cuenta registrada con correo "seba@test.com" y contraseña "password123" # features\step_definitions\autenticacion.steps.ts:10
+    ✔ Y el estudiante inicia sesión con sus credenciales                                          # features\step_definitions\autenticacion.steps.ts:103
+    ✔ Cuando el estudiante consulta su perfil                                                     # features\step_definitions\autenticacion.steps.ts:108
+    ✔ Entonces el sistema responde con un código 200                                              # features\step_definitions\comunes.steps.ts:15
+    ✔ Y el perfil muestra el nombre "Estudiante" y el correo "seba@test.com"                      # features\step_definitions\autenticacion.steps.ts:116
+    ✔ Y la respuesta no incluye la contraseña                                                     # features\step_definitions\autenticacion.steps.ts:32
+
+  Escenario: Consultar el perfil exige un access token válido # features\inicio-sesion.feature:38
+    ✔ Cuando un visitante sin sesión consulta su perfil       # features\step_definitions\autenticacion.steps.ts:112
+    ✔ Entonces el sistema responde con un código 401          # features\step_definitions\comunes.steps.ts:15
+
+  Escenario: Las rutas protegidas exigen un access token válido      # features\inicio-sesion.feature:42
     ✔ Cuando un visitante sin sesión consulta el listado de carreras # features\step_definitions\autenticacion.steps.ts:55
     ✔ Entonces el sistema responde con un código 401                 # features\step_definitions\comunes.steps.ts:15
 
@@ -116,6 +152,13 @@ Característica: Rendir Prueba Tipo PAES (UC05)
     ✔ Entonces el sistema responde con un código 201                                              # features\step_definitions\comunes.steps.ts:15
     ✔ Y el puntaje calculado es 1000                                                              # features\step_definitions\prueba-paes.steps.ts:51
     ✔ Y solo existe un intento de "lectora" para ese estudiante en la base de datos               # features\step_definitions\prueba-paes.steps.ts:80
+
+  Escenario: No se acepta una alternativa que la pregunta no tiene                              # features\prueba-paes.feature:29
+    ✔ Dado que el estudiante tiene sesión iniciada                                              # features\step_definitions\comunes.steps.ts:7
+    ✔ Cuando el estudiante envía la prueba de "lectora" eligiendo una alternativa que no existe # features\step_definitions\prueba-paes.steps.ts:102
+    ✔ Entonces el sistema responde con un código 400                                            # features\step_definitions\comunes.steps.ts:15
+    ✔ Y el mensaje de error es "La alternativa seleccionada no existe"                          # features\step_definitions\comunes.steps.ts:19
+    ✔ Y ya no existe un intento de "lectora" para ese estudiante                                # features\step_definitions\prueba-paes.steps.ts:75
 
 Característica: Revisar Puntajes por Materia (UC06)
 
@@ -192,6 +235,16 @@ Característica: Registrarse (UC01)
     ✔ Cuando el visitante se registra con nombre "Ana", correo "ok@test.com" y contraseña "corta" # features\step_definitions\autenticacion.steps.ts:18
     ✔ Entonces el sistema responde con un código 400                                              # features\step_definitions\comunes.steps.ts:15
 
+  Esquema del escenario: La contraseña debe combinar letras y números                                        # features\registro.feature:42
+    ✔ Cuando el visitante se registra con nombre "Ana", correo "ana@test.com" y contraseña "solamenteletras" # features\step_definitions\autenticacion.steps.ts:18
+    ✔ Entonces el sistema responde con un código 400                                                         # features\step_definitions\comunes.steps.ts:15
+    ✔ Y el mensaje de error es "La contraseña debe incluir al menos una letra y un número"                   # features\step_definitions\comunes.steps.ts:19
+
+  Esquema del escenario: La contraseña debe combinar letras y números                                   # features\registro.feature:43
+    ✔ Cuando el visitante se registra con nombre "Ana", correo "ana@test.com" y contraseña "1234567890" # features\step_definitions\autenticacion.steps.ts:18
+    ✔ Entonces el sistema responde con un código 400                                                    # features\step_definitions\comunes.steps.ts:15
+    ✔ Y el mensaje de error es "La contraseña debe incluir al menos una letra y un número"              # features\step_definitions\comunes.steps.ts:19
+
 Característica: Simular Postulación PAES (UC12)
 
   Escenario: La simulación se bloquea si faltan puntajes                       # features\simulador.feature:10
@@ -229,7 +282,15 @@ Característica: Simular Postulación PAES (UC12)
     ✔ Cuando el estudiante simula su postulación a "Agronomía"                        # features\step_definitions\simulador.steps.ts:43
     ✔ Entonces el estado de la simulación es "cutoff_unavailable"                     # features\step_definitions\simulador.steps.ts:59
 
-  Escenario: Con Historia o Ciencias se usa el mayor de los dos puntajes  # features\simulador.feature:39
+  Escenario: La simulación detalla el aporte de cada factor                          # features\simulador.feature:39
+    ✔ Dado que el estudiante tiene sesión iniciada                                   # features\step_definitions\comunes.steps.ts:7
+    ✔ Dado que el estudiante tiene todos los puntajes exigidos por "Medicina" en 800 # features\step_definitions\simulador.steps.ts:29
+    ✔ Cuando el estudiante simula su postulación a "Medicina"                        # features\step_definitions\simulador.steps.ts:43
+    ✔ Entonces el desglose incluye "nem" con ponderación 10, puntaje 800 y aporte 80 # features\step_definitions\simulador.steps.ts:75
+    ✔ Y el desglose incluye "ranking" con ponderación 30, puntaje 800 y aporte 240   # features\step_definitions\simulador.steps.ts:75
+    ✔ Y la suma de los aportes del desglose es 800                                   # features\step_definitions\simulador.steps.ts:84
+
+  Escenario: Con Historia o Ciencias se usa el mayor de los dos puntajes  # features\simulador.feature:46
     ✔ Dado que el estudiante tiene sesión iniciada                        # features\step_definitions\comunes.steps.ts:7
     ✔ Dado que el estudiante tiene registrados los siguientes puntajes:   # features\step_definitions\puntajes.steps.ts:48
         | factor     | puntaje |
@@ -243,6 +304,6 @@ Característica: Simular Postulación PAES (UC12)
     ✔ Y el puntaje ponderado es 980                                       # features\step_definitions\simulador.steps.ts:64
 
 2 hooks (2 passed)
-36 scenarios (36 passed)
-182 steps (182 passed)
-0m 28.203s (0m 28.089s executing your code)
+46 scenarios (46 passed)
+233 steps (233 passed)
+0m 9.392s (0m 9.316s executing your code)
