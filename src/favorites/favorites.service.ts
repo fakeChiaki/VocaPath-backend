@@ -27,11 +27,8 @@ export class FavoritesService {
       // El bloqueo de la fila del usuario serializa sus altas: sin él, peticiones simultáneas superan el límite.
       await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('update');
 
-      const rows = await tx
-        .select({ careerId: userFavorites.careerId })
-        .from(userFavorites)
-        .where(eq(userFavorites.userId, userId));
-      if (rows.length >= MAX_FAVORITES && !rows.some((row) => row.careerId === careerId)) {
+      const favoriteIds = await this.findIds(userId, tx);
+      if (favoriteIds.length >= MAX_FAVORITES && !favoriteIds.includes(careerId)) {
         throw new ConflictException(`Puedes marcar como máximo ${MAX_FAVORITES} carreras favoritas`);
       }
 
@@ -45,8 +42,8 @@ export class FavoritesService {
       .where(and(eq(userFavorites.userId, userId), eq(userFavorites.careerId, careerId)));
   }
 
-  private async findIds(userId: string) {
-    const rows = await this.db
+  private async findIds(userId: string, db: Pick<DrizzleDb, 'select'> = this.db) {
+    const rows = await db
       .select({ careerId: userFavorites.careerId })
       .from(userFavorites)
       .where(eq(userFavorites.userId, userId));
