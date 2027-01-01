@@ -14,8 +14,8 @@ describe('Aplicación (integración)', () => {
     await closeTestApp(app);
   });
 
-  it('GET / es público', async () => {
-    await request(app.getHttpServer()).get('/').expect(200).expect('Hello World!');
+  it('GET /health es público e informa que la base de datos responde', async () => {
+    await request(app.getHttpServer()).get('/health').expect(200, { status: 'ok' });
   });
 
   it('las rutas protegidas exigen sesión', async () => {
