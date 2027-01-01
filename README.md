@@ -134,7 +134,9 @@ En `docs/evidence/` están las salidas guardadas: BDD (rojo y verde), las fases 
 
 ## Calidad con SonarQube
 
-SonarQube corre en local con Docker (usa unos 3 GB de RAM):
+El CI analiza el proyecto en [SonarQube Cloud](https://sonarcloud.io/project/overview?id=fakeChiaki_VocaPath-backend) en cada push a `main` y en los pull requests hacia `main` (el plan gratuito no analiza otras ramas). Requiere el secreto `SONAR_TOKEN` en GitHub.
+
+Para analizar en local, SonarQube corre con Docker (usa unos 3 GB de RAM):
 
 ```bash
 docker compose -f docker-compose.sonar.yml up -d     # tarda ~1 min en estar listo
