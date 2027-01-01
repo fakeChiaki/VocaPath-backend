@@ -1,0 +1,42 @@
+Pruebas de integracion (Vitest + NestJS + supertest + PostgreSQL real vocapath_test)
+Comando: pnpm exec vitest run --project integration --reporter=verbose
+Nota: las lineas ERROR de ScraperRunner son esperadas; las pruebas del scraper DEMRE simulan esas fallas
+
+
+ RUN  v4.1.12 C:/Users/WindO/Documents/Github/VocaPath-backend
+
+ ✓  integration  test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > el simulador usa los puntajes guardados y el desglose suma el puntaje ponderado 417ms
+ ✓  integration  test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > el simulador distingue puntaje insuficiente, puntajes faltantes y carrera sin corte 306ms
+ ✓  integration  test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > con Historia o Ciencias basta uno de los dos puntajes y se usa el mayor 307ms
+ ✓  integration  test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > rendir la prueba PAES guarda el puntaje y un puntaje manual posterior borra ese intento 301ms
+ ✓  integration  test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > retomar la prueba reemplaza el intento anterior y la revisión muestra el último 308ms
+ ✓  integration  test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > las favoritas son idempotentes, se listan completas y se pueden quitar 283ms
+ ✓  integration  test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > cada estudiante ve solo sus propios puntajes y favoritas 417ms
+ ✓  integration  test/integration/catalog-flow.int-spec.ts > Flujo de puntajes, prueba PAES, simulador y favoritas (UC05, UC06, UC10, UC11, UC12) > el comparador entrega las dos carreras pedidas, en ese orden, y valida la cantidad 251ms
+ ✓  integration  test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > registra, inicia sesión y consulta el perfil con el access token 228ms
+ ✓  integration  test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > guarda la contraseña hasheada y el correo normalizado en la base de datos 113ms
+ ✓  integration  test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > rechaza el mismo correo con otra capitalización y ante registros simultáneos 180ms
+ ✓  integration  test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > renueva la sesión rotando el refresh token: el anterior deja de servir 188ms
+ ✓  integration  test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > ante renovaciones simultáneas con la misma cookie solo una prospera 168ms
+ ✓  integration  test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > cerrar sesión revoca el refresh token en la base de datos, incluso con el access token vencido 179ms
+ ✓  integration  test/integration/auth-flow.int-spec.ts > Flujo de autenticación (UC01, UC02, UC03): controlador, servicios, guard y base de datos > las rutas protegidas exigen un access token válido 44ms
+ ✓  integration  test/integration/paes-scores.int-spec.ts > INT-2 Prueba tipo PAES y registro automático del puntaje > IT-04 rendir una prueba guarda el intento, sus respuestas y el puntaje de la materia 393ms
+ ✓  integration  test/integration/paes-scores.int-spec.ts > INT-2 Prueba tipo PAES y registro automático del puntaje > IT-05 una materia sin banco de preguntas responde 404 y no toca la base de datos 257ms
+ ✓  integration  test/integration/auth-session.int-spec.ts > INT-1 Autenticación y sesiones persistidas > IT-01 registro e inicio de sesión guardan el usuario con hash y un refresh token hasheado 344ms
+ ✓  integration  test/integration/auth-session.int-spec.ts > INT-1 Autenticación y sesiones persistidas > IT-02 registrar un correo ya existente responde 409 y no crea un segundo usuario 205ms
+ ✓  integration  test/integration/auth-session.int-spec.ts > INT-1 Autenticación y sesiones persistidas > IT-03 al renovar la sesión se revoca el refresh token anterior y reutilizarlo responde 401 229ms
+ ✓  integration  test/integration/simulator.int-spec.ts > INT-3 Simulador de postulación con carreras y puntajes reales > IT-06 simula con los puntajes guardados y los ponderados de la carrera 388ms
+ ✓  integration  test/integration/simulator.int-spec.ts > INT-3 Simulador de postulación con carreras y puntajes reales > IT-07 una carrera que no existe responde 404 sin modificar los puntajes 255ms
+[Nest] 7884  - 12/31/2026, 1:05:21 AM   ERROR [ScraperRunner] DemreCalendarScraper falló: No se pudo descargar la oferta de DEMRE (HTTP 500)
+[Nest] 7884  - 12/31/2026, 1:05:21 AM   ERROR [ScraperRunner] DemreCalendarScraper falló: Tiempo de espera agotado al descargar desde DEMRE
+ ✓  integration  test/integration/scraper-demre.int-spec.ts > INT-4 Sincronización semanal del calendario DEMRE > IT-08 el job semanal guarda las fechas de DEMRE, registra la corrida y la API las expone 364ms
+ ✓  integration  test/integration/scraper-demre.int-spec.ts > INT-4 Sincronización semanal del calendario DEMRE > IT-09 si DEMRE responde HTTP 500 se registra la falla y se conservan las fechas anteriores 51ms
+ ✓  integration  test/integration/scraper-demre.int-spec.ts > INT-4 Sincronización semanal del calendario DEMRE > IT-10 si DEMRE no responde a tiempo se registra la falla por timeout sin tocar las fechas 47ms
+ ✓  integration  test/integration/health.int-spec.ts > Aplicación (integración) > GET / es público 24ms
+ ✓  integration  test/integration/health.int-spec.ts > Aplicación (integración) > las rutas protegidas exigen sesión 6ms
+
+ Test Files  7 passed (7)
+      Tests  27 passed (27)
+   Start at  01:04:56
+   Duration  27.52s (transform 923ms, setup 0ms, import 17.08s, tests 7.95s, environment 1ms)
+

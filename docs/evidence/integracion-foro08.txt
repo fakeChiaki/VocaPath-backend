@@ -1,0 +1,22 @@
+ RUN  v4.1.12 /home/user/cristopher/vocapath-backend
+
+ ✓  integration  test/integration/auth-session.int-spec.ts > INT-1 Autenticación y sesiones persistidas > IT-01 registro e inicio de sesión guardan el usuario con hash y un refresh token hasheado 612ms
+ ✓  integration  test/integration/auth-session.int-spec.ts > INT-1 Autenticación y sesiones persistidas > IT-02 registrar un correo ya existente responde 409 y no crea un segundo usuario 157ms
+ ✓  integration  test/integration/auth-session.int-spec.ts > INT-1 Autenticación y sesiones persistidas > IT-03 al renovar la sesión se revoca el refresh token anterior y reutilizarlo responde 401 187ms
+ ✓  integration  test/integration/paes-scores.int-spec.ts > INT-2 Prueba tipo PAES y registro automático del puntaje > IT-04 rendir una prueba guarda el intento, sus respuestas y el puntaje de la materia 213ms
+ ✓  integration  test/integration/paes-scores.int-spec.ts > INT-2 Prueba tipo PAES y registro automático del puntaje > IT-05 una materia sin banco de preguntas responde 404 y no toca la base de datos 169ms
+ ✓  integration  test/integration/simulator.int-spec.ts > INT-3 Simulador de postulación con carreras y puntajes reales > IT-06 simula con los puntajes guardados y los ponderados de la carrera 225ms
+ ✓  integration  test/integration/simulator.int-spec.ts > INT-3 Simulador de postulación con carreras y puntajes reales > IT-07 una carrera que no existe responde 404 sin modificar los puntajes 174ms
+[Nest] 664  - 12/10/2026, 8:21:25 PM   ERROR [ScraperRunner] DemreCalendarScraper falló: No se pudo descargar la oferta de DEMRE (HTTP 500)
+[Nest] 664  - 12/10/2026, 8:21:25 PM   ERROR [ScraperRunner] DemreCalendarScraper falló: Tiempo de espera agotado al descargar desde DEMRE
+ ✓  integration  test/integration/scraper-demre.int-spec.ts > INT-4 Sincronización semanal del calendario DEMRE > IT-08 el job semanal guarda las fechas de DEMRE, registra la corrida y la API las expone 242ms
+ ✓  integration  test/integration/scraper-demre.int-spec.ts > INT-4 Sincronización semanal del calendario DEMRE > IT-09 si DEMRE responde HTTP 500 se registra la falla y se conservan las fechas anteriores 41ms
+ ✓  integration  test/integration/scraper-demre.int-spec.ts > INT-4 Sincronización semanal del calendario DEMRE > IT-10 si DEMRE no responde a tiempo se registra la falla por timeout sin tocar las fechas 33ms
+ ✓  integration  test/integration/health.int-spec.ts > Aplicación (integración) > GET / es público 19ms
+ ✓  integration  test/integration/health.int-spec.ts > Aplicación (integración) > las rutas protegidas exigen sesión 6ms
+
+ Test Files  5 passed (5)
+      Tests  12 passed (12)
+   Start at  20:21:15
+   Duration  11.37s (transform 928ms, setup 0ms, import 7.44s, tests 2.56s, environment 0ms)
+

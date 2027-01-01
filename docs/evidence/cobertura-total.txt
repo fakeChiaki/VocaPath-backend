@@ -1,0 +1,89 @@
+Cobertura total (unitarias + integracion) sobre el mismo ambito
+Comando: pnpm run test:cov
+Umbral configurado: 70% en lineas, ramas, funciones y sentencias
+Nota: las lineas ERROR de ScraperRunner son esperadas; las pruebas del scraper DEMRE simulan esas fallas
+
+$ vitest run --coverage "--coverage.skipFull=false"
+
+ RUN  v4.1.12 C:/Users/WindO/Documents/Github/VocaPath-backend
+      Coverage enabled with v8
+
+ ✓  unit  test/support/fake-db.spec.ts (3 tests) 13ms
+ ✓  unit  src/simulator/breakdown.spec.ts (6 tests) 15ms
+ ✓  unit  src/auth/dto/register.dto.spec.ts (4 tests) 21ms
+ ✓  unit  src/scraper/scrape-run.spec.ts (4 tests) 18ms
+ ✓  unit  src/app.setup.spec.ts (5 tests) 515ms
+     ✓ activa cookies, validación estricta y CORS con credenciales para el frontend  501ms
+ ✓  unit  src/scraper/uautonoma/uautonoma-career.parser.spec.ts (2 tests) 6ms
+ ✓  unit  src/favorites/favorites.spec.ts (6 tests) 17ms
+ ✓  unit  src/users/users.service.spec.ts (3 tests) 11ms
+ ✓  unit  src/simulator/simulator.service.spec.ts (7 tests) 11ms
+ ✓  unit  src/app.controller.spec.ts (1 test) 418ms
+       ✓ should return "Hello World!"  415ms
+ ✓  unit  src/scores/scores.spec.ts (12 tests) 20ms
+ ✓  unit  src/careers/careers.spec.ts (13 tests) 16ms
+ ✓  unit  src/simulator/simulator.controller.spec.ts (1 test) 8ms
+ ✓  unit  src/paes-tests/paes-tests.spec.ts (15 tests) 24ms
+ ✓  unit  src/auth/auth.service.spec.ts (18 tests) 368ms
+ ✓  unit  src/auth/auth.controller.spec.ts (7 tests) 17ms
+ ✓  unit  src/auth/auth-support.spec.ts (5 tests) 13ms
+ ✓  unit  src/paes-dates/paes-dates.service.spec.ts (1 test) 4ms
+ ✓  integration  test/integration/catalog-flow.int-spec.ts (8 tests) 2869ms
+     ✓ el simulador usa los puntajes guardados y el desglose suma el puntaje ponderado  426ms
+     ✓ el simulador distingue puntaje insuficiente, puntajes faltantes y carrera sin corte  316ms
+     ✓ rendir la prueba PAES guarda el puntaje y un puntaje manual posterior borra ese intento  314ms
+     ✓ retomar la prueba reemplaza el intento anterior y la revisión muestra el último  315ms
+     ✓ cada estudiante ve solo sus propios puntajes y favoritas  407ms
+ ✓  integration  test/integration/auth-flow.int-spec.ts (7 tests) 1692ms
+     ✓ registra, inicia sesión y consulta el perfil con el access token  306ms
+ ✓  integration  test/integration/auth-session.int-spec.ts (3 tests) 745ms
+ ✓  integration  test/integration/paes-scores.int-spec.ts (2 tests) 825ms
+     ✓ IT-04 rendir una prueba guarda el intento, sus respuestas y el puntaje de la materia  415ms
+ ✓  integration  test/integration/simulator.int-spec.ts (2 tests) 722ms
+     ✓ IT-06 simula con los puntajes guardados y los ponderados de la carrera  344ms
+[Nest] 24624  - 12/31/2026, 1:04:51 AM   ERROR [ScraperRunner] DemreCalendarScraper falló: No se pudo descargar la oferta de DEMRE (HTTP 500)
+[Nest] 24624  - 12/31/2026, 1:04:51 AM   ERROR [ScraperRunner] DemreCalendarScraper falló: Tiempo de espera agotado al descargar desde DEMRE
+ ✓  integration  test/integration/scraper-demre.int-spec.ts (3 tests) 681ms
+     ✓ IT-08 el job semanal guarda las fechas de DEMRE, registra la corrida y la API las expone  410ms
+ ✓  integration  test/integration/health.int-spec.ts (2 tests) 315ms
+
+ Test Files  25 passed (25)
+      Tests  140 passed (140)
+   Start at  01:04:24
+   Duration  31.01s (transform 2.25s, setup 0ms, import 40.96s, tests 9.37s, environment 4ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |     100 |      100 |     100 |     100 |                   
+ src               |     100 |      100 |     100 |     100 |                   
+  app.setup.ts     |     100 |      100 |     100 |     100 |                   
+ src/auth          |     100 |      100 |     100 |     100 |                   
+  ...controller.ts |     100 |      100 |     100 |     100 |                   
+  auth.service.ts  |     100 |      100 |     100 |     100 |                   
+  to-safe-user.ts  |     100 |      100 |     100 |     100 |                   
+ src/auth/guards   |     100 |      100 |     100 |     100 |                   
+  ...auth.guard.ts |     100 |      100 |     100 |     100 |                   
+ ...uth/strategies |     100 |      100 |     100 |     100 |                   
+  jwt.strategy.ts  |     100 |      100 |     100 |     100 |                   
+  ...l.strategy.ts |     100 |      100 |     100 |     100 |                   
+ src/careers       |     100 |      100 |     100 |     100 |                   
+  ...controller.ts |     100 |      100 |     100 |     100 |                   
+  ...rs.service.ts |     100 |      100 |     100 |     100 |                   
+ src/favorites     |     100 |      100 |     100 |     100 |                   
+  ...controller.ts |     100 |      100 |     100 |     100 |                   
+  ...es.service.ts |     100 |      100 |     100 |     100 |                   
+ src/paes-tests    |     100 |      100 |     100 |     100 |                   
+  ...controller.ts |     100 |      100 |     100 |     100 |                   
+  ...ts.service.ts |     100 |      100 |     100 |     100 |                   
+ src/scores        |     100 |      100 |     100 |     100 |                   
+  ...controller.ts |     100 |      100 |     100 |     100 |                   
+  ...es.service.ts |     100 |      100 |     100 |     100 |                   
+ src/simulator     |     100 |      100 |     100 |     100 |                   
+  breakdown.ts     |     100 |      100 |     100 |     100 |                   
+  ...controller.ts |     100 |      100 |     100 |     100 |                   
+  ...or.service.ts |     100 |      100 |     100 |     100 |                   
+ src/users         |     100 |      100 |     100 |     100 |                   
+  users.service.ts |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
