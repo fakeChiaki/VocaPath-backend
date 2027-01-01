@@ -22,13 +22,14 @@ describe('FavoritesService', () => {
 
     expect(careers.findById).toHaveBeenCalledWith('c1');
     expect(argsOf('values')![0]).toEqual({ userId: 'user-1', careerId: 'c1' });
-    expect(calls[1]).toContain('onConflictDoNothing');
+    expect(calls[0]).toContain('for');
+    expect(calls[2]).toContain('onConflictDoNothing');
   });
 
   const tenFavorites = Array.from({ length: 10 }, (_, i) => ({ careerId: `c${i + 1}` }));
 
   it('add rechaza una carrera nueva cuando ya hay 10 favoritas', async () => {
-    const { db, argsOf } = fakeDb(tenFavorites);
+    const { db, argsOf } = fakeDb([], tenFavorites);
 
     const add = new FavoritesService(db, careers as unknown as CareersService).add('user-1', 'c11');
 
@@ -37,7 +38,7 @@ describe('FavoritesService', () => {
   });
 
   it('add acepta volver a marcar una favorita aunque ya haya 10', async () => {
-    const { db } = fakeDb(tenFavorites);
+    const { db } = fakeDb([], tenFavorites);
 
     await expect(new FavoritesService(db, careers as unknown as CareersService).add('user-1', 'c1')).resolves.toBeUndefined();
   });
