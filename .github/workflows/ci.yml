@@ -11,6 +11,9 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     services:
       postgres:
         image: postgres:17-alpine
@@ -42,11 +45,12 @@ jobs:
         run: pnpm run test:cov
       - name: Gherkin scenarios
         run: pnpm run test:bdd --format html:reports/cucumber.html
+      - name: SonarQube Cloud authentication
+        if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
+        uses: SonarSource/sonarqube-auth-action@v1
       - name: SonarQube Cloud analysis
         if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
         uses: SonarSource/sonarqube-scan-action@v9
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
