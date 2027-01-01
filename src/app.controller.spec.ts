@@ -1,22 +1,21 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { ServiceUnavailableException } from '@nestjs/common';
+import { describe, expect, it, vi } from 'vitest';
 import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import type { DrizzleDb } from './database/database.types.js';
 
-describe('AppController', () => {
-  let appController: AppController;
+describe('AppController: GET /health', () => {
+  const execute = vi.fn();
+  const controller = new AppController({ execute } as unknown as DrizzleDb);
 
-  beforeEach(async () => {
-    const app: TestingModule = await Test.createTestingModule({
-      controllers: [AppController],
-      providers: [AppService],
-    }).compile();
+  it('responde ok cuando la base de datos contesta', async () => {
+    execute.mockResolvedValueOnce([]);
 
-    appController = app.get<AppController>(AppController);
+    await expect(controller.health()).resolves.toEqual({ status: 'ok' });
   });
 
-  describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World!');
-    });
+  it('responde 503 cuando la base de datos no contesta', async () => {
+    execute.mockRejectedValueOnce(new Error('sin conexión'));
+
+    await expect(controller.health()).rejects.toBeInstanceOf(ServiceUnavailableException);
   });
 });

@@ -13,6 +13,7 @@ export default defineConfig({
       // Ámbito de la entrega: módulos de los casos de uso UC01-03, UC05-06 y UC10-12.
       include: [
         'src/app.setup.ts',
+        'src/app.controller.ts',
         'src/auth/**/*.ts',
         'src/users/**/*.ts',
         'src/scores/**/*.ts',
@@ -55,6 +56,8 @@ export default defineConfig({
             JWT_ACCESS_EXPIRES_IN: '15m',
             REFRESH_TOKEN_EXPIRES_IN_DAYS: '7',
             FRONTEND_URL: 'http://localhost:5173',
+            // Las pruebas inician sesión muchas veces seguidas; el límite se prueba en auth-rate-limit.
+            AUTH_RATE_LIMIT: '1000',
           },
         },
       },

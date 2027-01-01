@@ -44,8 +44,11 @@ Edita `.env` si necesitas cambiar algún valor (por ejemplo, generar un `JWT_SEC
 | `JWT_SECRET` | Secreto para firmar los access tokens | *(definir uno propio, no usar el de ejemplo)* |
 | `JWT_ACCESS_EXPIRES_IN` | Duración del access token | `15m` |
 | `REFRESH_TOKEN_EXPIRES_IN_DAYS` | Duración del refresh token, en días | `7` |
+| `AUTH_RATE_LIMIT` | Intentos de registro e inicio de sesión por minuto y por IP | `10` |
 
 Las credenciales de `docker-compose.yml` (usuario/clave/base `vocapath`) ya coinciden con el `DATABASE_URL` de `.env.example`.
+
+`GET /health` (pública) responde `200` si la API y la base de datos contestan, y `503` si la base no está disponible.
 
 ## Scripts disponibles
 

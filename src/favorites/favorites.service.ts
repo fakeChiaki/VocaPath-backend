@@ -3,7 +3,7 @@ import { and, eq } from 'drizzle-orm';
 import { CareersService } from '../careers/careers.service.js';
 import { DRIZZLE_CLIENT } from '../database/database.constants.js';
 import type { DrizzleDb } from '../database/database.types.js';
-import { userFavorites } from '../database/schema/index.js';
+import { userFavorites, users } from '../database/schema/index.js';
 
 const MAX_FAVORITES = 10;
 
@@ -23,13 +23,17 @@ export class FavoritesService {
   async add(userId: string, careerId: string) {
     await this.careersService.findById(careerId);
 
-    // shortcut: dos altas simultáneas pueden superar el límite; bloquear por usuario si llega a importar.
-    const favoriteIds = await this.findIds(userId);
-    if (favoriteIds.length >= MAX_FAVORITES && !favoriteIds.includes(careerId)) {
-      throw new ConflictException(`Puedes marcar como máximo ${MAX_FAVORITES} carreras favoritas`);
-    }
+    await this.db.transaction(async (tx) => {
+      // El bloqueo de la fila del usuario serializa sus altas: sin él, peticiones simultáneas superan el límite.
+      await tx.select({ id: users.id }).from(users).where(eq(users.id, userId)).for('update');
 
-    await this.db.insert(userFavorites).values({ userId, careerId }).onConflictDoNothing();
+      const favoriteIds = await this.findIds(userId, tx);
+      if (favoriteIds.length >= MAX_FAVORITES && !favoriteIds.includes(careerId)) {
+        throw new ConflictException(`Puedes marcar como máximo ${MAX_FAVORITES} carreras favoritas`);
+      }
+
+      await tx.insert(userFavorites).values({ userId, careerId }).onConflictDoNothing();
+    });
   }
 
   async remove(userId: string, careerId: string) {
@@ -38,8 +42,8 @@ export class FavoritesService {
       .where(and(eq(userFavorites.userId, userId), eq(userFavorites.careerId, careerId)));
   }
 
-  private async findIds(userId: string) {
-    const rows = await this.db
+  private async findIds(userId: string, db: Pick<DrizzleDb, 'select'> = this.db) {
+    const rows = await db
       .select({ careerId: userFavorites.careerId })
       .from(userFavorites)
       .where(eq(userFavorites.userId, userId));
