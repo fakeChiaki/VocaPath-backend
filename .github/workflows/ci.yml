@@ -26,6 +26,8 @@ jobs:
           --health-retries 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: pnpm/action-setup@v6
         with:
           version: 11.5.2
@@ -40,6 +42,11 @@ jobs:
         run: pnpm run test:cov
       - name: Gherkin scenarios
         run: pnpm run test:bdd --format html:reports/cucumber.html
+      - name: SonarQube Cloud analysis
+        if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
+        uses: SonarSource/sonarqube-scan-action@v9
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       - uses: actions/upload-artifact@v7
         if: always()
         with:
