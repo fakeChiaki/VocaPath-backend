@@ -125,6 +125,10 @@ Cifras actuales: 140 pruebas de Vitest (113 unitarias y 27 de integración) y 46
 
 En `docs/evidence/` están las salidas guardadas: BDD (rojo y verde), las fases de cada ciclo TDD (`tdd-N-*.txt`), la cobertura unitaria y total, las pruebas de integración y SonarQube (resumen y capturas).
 
+## Integración continua
+
+`.github/workflows/ci.yml` ejecuta lint, compilación, pruebas unitarias y de integración con cobertura, y los escenarios Gherkin en cada pull request y en cada push a `develop` y `main`. La cobertura y el reporte de Cucumber quedan como artefacto `reports` de la ejecución.
+
 ## Calidad con SonarQube
 
 SonarQube corre en local con Docker (usa unos 3 GB de RAM):
