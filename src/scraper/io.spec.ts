@@ -77,6 +77,25 @@ describe('download (cliente HTTP de DEMRE)', () => {
     expect(vi.mocked(https.get).mock.calls[1]![0]).toBe('https://demre.cl/nuevo.pdf');
   });
 
+  it('sigue la mudanza de DEMRE subiendo a https las redirecciones que llegan por http', async () => {
+    serve(
+      { status: 302, location: 'https://www.demre.cl/calendario' },
+      { status: 302, location: 'http://portaldemre.demre.cl/calendario' },
+      { status: 301, location: 'http://portaldemre.demre.cl/calendario/' },
+      { status: 302, location: 'calendario-proceso-2027' },
+      { status: 200, body: 'HTML' },
+    );
+
+    expect(Buffer.from(await download('https://demre.cl/calendario')).toString()).toBe('HTML');
+    expect(vi.mocked(https.get).mock.calls.map(([url]) => url)).toEqual([
+      'https://demre.cl/calendario',
+      'https://www.demre.cl/calendario',
+      'https://portaldemre.demre.cl/calendario',
+      'https://portaldemre.demre.cl/calendario/',
+      'https://portaldemre.demre.cl/calendario/calendario-proceso-2027',
+    ]);
+  });
+
   it('falla con un estado distinto de 200', async () => {
     serve({ status: 500 });
 
