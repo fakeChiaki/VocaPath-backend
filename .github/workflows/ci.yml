@@ -48,6 +48,8 @@ jobs:
       - name: SonarQube Cloud authentication
         if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
         uses: SonarSource/sonarqube-auth-action@v1
+        with:
+          sonar-region: us # la organización está en la región de EE. UU.
       - name: SonarQube Cloud analysis
         if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
         uses: SonarSource/sonarqube-scan-action@v9
