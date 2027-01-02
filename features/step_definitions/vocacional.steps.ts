@@ -7,7 +7,6 @@ interface Question {
   options: { id: string }[];
 }
 
-// Cada pregunta de prueba ofrece una opción por área, en este orden (ver seedCatalog).
 const AREAS = ['ingenieria', 'salud', 'derecho'];
 
 async function questionsOf(world: VocaPathWorld): Promise<Question[]> {

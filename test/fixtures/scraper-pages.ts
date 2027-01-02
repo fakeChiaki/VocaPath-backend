@@ -1,7 +1,5 @@
 import type { PdfItem, PdfPage } from '../../src/scraper/demre/pdf-pages.js';
 
-// Copias reducidas de la estructura que leen los parsers; ninguna prueba sale a internet.
-
 const COLUMNS = { place: 250, nem: 320, ranking: 360, lectora: 400, matematica: 440, historia: 480, ciencias: 530, matematica2: 580, vacantes: 630 };
 
 const at = (str: string, x: number, y: number): PdfItem => ({ str, x, y });
@@ -14,7 +12,6 @@ export interface OfferRow {
   historiaOCiencias?: boolean;
 }
 
-/** Página del PDF de oferta DEMRE: título de la universidad, encabezados y una fila por carrera. */
 export function offerPage(title: string | null, rows: OfferRow[]): PdfPage {
   const header = [
     at('LUGAR', COLUMNS.place, 150),
@@ -139,7 +136,6 @@ export const UST_PAGE = `
   <div class="carrera__descripcion__body"><p>Kinesiología orientada a la rehabilitación.</p></div>
   <a href="/mallas/kine.pdf">Malla curricular</a>`;
 
-/** Respuesta por URL de las fichas, tal como la entregaría fetchHtml (null = HTTP 404). */
 export const PAGES: Record<string, string> = {
   'https://admision.ufro.cl/carreras-temuco/': UFRO_LISTING,
   'https://admision.ufro.cl/medicina/': UFRO_PAGE,

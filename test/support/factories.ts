@@ -85,7 +85,6 @@ const AREAS = [
   { code: 'negocios', label: 'Negocios' },
 ];
 
-/** Test vocacional de prueba: 5 preguntas, cada una con una opción por área. */
 async function seedVocationalTest(db: TestDb) {
   const questions = await db
     .insert(schema.vocationalQuestions)
@@ -103,7 +102,6 @@ async function seedVocationalTest(db: TestDb) {
   );
 }
 
-/** Fecha PAES que comienza `startsIn` días desde hoy y dura dos. */
 export async function addPaesDate(db: TestDb, title: string, startsIn: number, status: 'Próximo' | 'Programado' | 'Finalizado') {
   const day = (offset: number) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
   await db.insert(schema.paesDates).values({
