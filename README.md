@@ -12,11 +12,11 @@ API REST para VocaPath: registro/login de usuarios, catálogo de universidades y
 - **class-validator** / **class-transformer** para validar los DTOs de entrada
 - **Docker Compose** para levantar Postgres en desarrollo
 - **Vitest** (pruebas unitarias y de integración, con cobertura V8) + **Cucumber.js** (BDD con escenarios Gherkin en español) + **supertest** y `@nestjs/testing`
-- **SonarQube** (Community, en Docker) para la calidad del código
+- **SonarQube Cloud** para la calidad del código (opcionalmente, un servidor local en Docker)
 
 ## Requisitos
 
-- [Node.js](https://nodejs.org/) 20 o superior
+- [Node.js](https://nodejs.org/) 24 (la versión del CI; el mínimo es 22.13)
 - [pnpm](https://pnpm.io/) como gestor de paquetes
 - [Docker](https://www.docker.com/) (Docker Desktop en Windows/Mac) para levantar Postgres localmente
 
@@ -28,7 +28,7 @@ cp .env.example .env              # crear el archivo de entorno local
 docker compose up -d              # levantar Postgres en localhost:5432
 pnpm run db:migrate                # aplicar las migraciones
 pnpm run db:seed                   # cargar áreas y bancos de preguntas (PAES y vocacional)
-pnpm run scrape                    # scraping de universidades y carreras (DEMRE + sitios de Temuco)
+pnpm run scrape                    # scraping de universidades, carreras y fechas PAES (DEMRE + sitios de Temuco)
 pnpm run start:dev                 # servidor de desarrollo con watch (http://localhost:3000)
 ```
 
@@ -65,7 +65,7 @@ pnpm run test:cov          # unitarias + integración con reporte de cobertura (
 pnpm run db:generate    # generar una migración a partir de cambios en src/database/schema
 pnpm run db:migrate     # aplicar las migraciones pendientes contra DATABASE_URL
 pnpm run db:seed        # cargar áreas y bancos de preguntas (idempotente, se puede correr varias veces)
-pnpm run scrape         # compilar y ejecutar los scrapers de universidades y carreras (idempotente)
+pnpm run scrape         # compilar y ejecutar los scrapers de universidades, carreras y fechas PAES (idempotente)
 pnpm run db:studio      # abrir Drizzle Studio para explorar la base de datos
 ```
 
@@ -144,9 +144,9 @@ Los 12 casos de uso tienen escenarios Gherkin ejecutables (6 de 12 además con T
 
 ### Evidencia
 
-Cifras actuales: 211 pruebas de Vitest (169 unitarias y 42 de integración) y 66 escenarios BDD, todos en verde.
+Cifras actuales: 238 pruebas de Vitest (196 unitarias y 42 de integración) y 66 escenarios BDD, todos en verde.
 
-En `docs/evidence/` están las salidas guardadas: BDD (rojo y verde), las fases de cada ciclo TDD (`tdd-N-*.txt`), la cobertura unitaria y total, las pruebas de integración y SonarQube (resumen y capturas).
+En `docs/evidence/` están las salidas guardadas: BDD (rojo y verde), las fases de cada ciclo TDD (`tdd-N-*.txt`), la cobertura unitaria y total, las pruebas de integración y SonarQube (resumen y capturas del Avance 2).
 
 ## Integración continua
 
@@ -173,4 +173,4 @@ MSYS_NO_PATHCONV=1 docker run --rm \
   -v "$(pwd -W):/usr/src" sonarsource/sonar-scanner-cli
 ```
 
-La configuración del análisis está en `sonar-project.properties`: se analiza todo `src`, y las exclusiones de cobertura están comentadas ahí. El último resultado, incluido el código nuevo del Avance 2 (proyecto `Vocapath-milestone-2`), está en `docs/evidence/sonar-resumen.md`.
+La configuración del análisis está en `sonar-project.properties`: se analiza todo `src`, y las exclusiones de cobertura están comentadas ahí. El resultado vigente está en SonarQube Cloud (enlace arriba); `docs/evidence/sonar-resumen.md` conserva el análisis local del Avance 2.
