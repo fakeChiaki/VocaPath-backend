@@ -34,7 +34,6 @@ export default defineConfig({
         'src/**/types/**',
         'src/auth/decorators/**',
         'src/auth/guards/local-auth.guard.ts',
-        // Entrada CLI de `pnpm run scrape`: solo arranca Nest y llama a ScraperRunner.
         'src/scraper/run.ts',
       ],
       thresholds: { lines: 70, branches: 70, functions: 70, statements: 70 },

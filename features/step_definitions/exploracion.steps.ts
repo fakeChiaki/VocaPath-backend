@@ -26,8 +26,6 @@ async function withDb(action: (db: TestDb) => Promise<unknown>) {
   await close();
 }
 
-// UC08 Buscar y revisar carreras
-
 When('busca carreras con el término {string}', async function (this: VocaPathWorld, term: string) {
   await this.call('get', `/careers?search=${encodeURIComponent(term)}`);
 });
@@ -63,8 +61,6 @@ When('revisa la ficha de una carrera inexistente', async function (this: VocaPat
   await this.call('get', `/careers/${UNKNOWN_ID}`);
 });
 
-// UC09 Explorar universidades
-
 When('consulta el listado de universidades', async function (this: VocaPathWorld) {
   await this.call('get', '/universities');
 });
@@ -91,8 +87,6 @@ When('consulta una universidad inexistente', async function (this: VocaPathWorld
   await this.call('get', `/universities/${UNKNOWN_ID}`);
 });
 
-// UC07 Consultar fechas PAES
-
 Given('hay fechas PAES publicadas', async function () {
   await withDb(async (db) => {
     await addPaesDate(db, 'Resultados', 60, 'Programado');
@@ -106,7 +100,6 @@ Given('no hay fechas PAES publicadas', async function (this: VocaPathWorld) {
   assert.deepEqual(response.body, []);
 });
 
-// El estado guardado es deliberadamente antiguo: la API debe recalcularlo.
 Given('existe una fecha PAES que terminó ayer', async function () {
   await withDb((db) => addPaesDate(db, 'Fecha consultada', -2, 'Próximo'));
 });

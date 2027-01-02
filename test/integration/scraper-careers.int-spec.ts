@@ -20,7 +20,6 @@ vi.mock('../../src/scraper/demre/download.js', () => ({ download: vi.fn() }));
 vi.mock('../../src/scraper/demre/pdf-pages.js', () => ({ readPdfPages: vi.fn() }));
 vi.mock('../../src/scraper/http.js', () => ({ fetchHtml: vi.fn() }));
 
-/** Integración: oferta DEMRE y fichas de cada universidad (fuentes externas simuladas) -> PostgreSQL. */
 describe('Sincronización del catálogo de carreras', () => {
   let app: INestApplication;
   let testDb: ReturnType<typeof openTestDb>;

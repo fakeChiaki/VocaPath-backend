@@ -58,6 +58,12 @@ describe('CareersService', () => {
     expect((await service.compare([A, B])).map((c) => c.cutoffDifference)).toEqual([232.3, -232.3]);
   });
 
+  it('compare conserva los dos decimales de la diferencia, igual en ambos sentidos', async () => {
+    const service = new CareersService(fakeDb([{ id: A, cutoffScore: 591.05 }, { id: B, cutoffScore: 589.1 }]).db);
+
+    expect((await service.compare([A, B])).map((c) => c.cutoffDifference)).toEqual([1.95, -1.95]);
+  });
+
   it('compare no informa diferencia si falta un puntaje de corte', async () => {
     const service = new CareersService(fakeDb([{ id: A, cutoffScore: 882.3 }, { id: B, cutoffScore: null }]).db);
 

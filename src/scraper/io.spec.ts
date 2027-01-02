@@ -38,7 +38,6 @@ describe('fetchHtml', () => {
   });
 });
 
-/** Doble de https.get: cada llamada responde con la siguiente respuesta de la lista. */
 function serve(...replies: { status: number; location?: string; body?: string }[]) {
   const requests: (EventEmitter & { setTimeout: (ms: number, onTimeout: () => void) => unknown; timeout?: () => void })[] = [];
   vi.mocked(https.get).mockImplementation(((_url: string, _options: object, onResponse: (res: unknown) => void) => {

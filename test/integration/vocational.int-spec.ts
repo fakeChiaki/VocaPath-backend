@@ -33,7 +33,6 @@ describe('Test vocacional (UC04)', () => {
     token = (await registerAndLogin(app)).token;
   });
 
-  /** Responde todas las preguntas con la opción `index` (0 ingeniería, 1 salud, 2 derecho). */
   async function answers(index: number) {
     const questions = (await api().get('/vocational-tests/questions').expect(200)).body as Question[];
     return questions.map((q) => ({ questionId: q.id, optionId: q.options[index]!.id }));
