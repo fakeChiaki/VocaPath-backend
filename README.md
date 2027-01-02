@@ -134,7 +134,7 @@ En `docs/evidence/` están las salidas guardadas: BDD (rojo y verde), las fases 
 
 ## Calidad con SonarQube
 
-El CI analiza el proyecto en [SonarQube Cloud](https://sonarcloud.io/project/overview?id=fakeChiaki_VocaPath-backend) en cada push a `main` y en los pull requests hacia `main` (el plan gratuito no analiza otras ramas). No usa un token guardado: el CI se autentica con OIDC (*secretless analysis*, activado en la organización de SonarQube Cloud).
+El CI analiza el proyecto en [SonarQube Cloud](https://sonarqube.us/project/overview?id=fakeChiaki_VocaPath-backend) en cada push a `main` y en los pull requests hacia `main` (el plan gratuito no analiza otras ramas). No usa un token guardado: el CI se autentica con OIDC (*secretless analysis*, activado en la organización de SonarQube Cloud).
 
 Para analizar en local, SonarQube corre con Docker (usa unos 3 GB de RAM):
 
