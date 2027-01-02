@@ -10,7 +10,8 @@ export interface FindCareersFilters {
 }
 
 function cutoffDifference(own: number | null, other: number | null | undefined) {
-  return own == null || other == null ? null : Math.round((own - other) * 10) / 10;
+  // Los puntajes tienen dos decimales; redondear a uno aquí mostraba 1,95 como 1.9.
+  return own == null || other == null ? null : Math.round((own - other) * 100) / 100;
 }
 
 @Injectable()
