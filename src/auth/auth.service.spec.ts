@@ -144,6 +144,25 @@ describe('AuthService.refresh', () => {
   });
 });
 
+describe('AuthService: mensajes de error', () => {
+  it.each([
+    ['contraseñas distintas', () => build().service.register({ ...dto, confirmPassword: 'otra' }), 'Las contraseñas no coinciden'],
+    ['correo repetido', () => build({ users: { findByEmail: vi.fn(async () => storedUser) } }).service.register(dto), 'Ya existe una cuenta con ese correo'],
+    ['correo inexistente', () => build({ users: { findByEmail: vi.fn(async () => null) } }).service.validateUser('x@test.com', 'a'), 'Credenciales inválidas'],
+    ['token desconocido', () => build({ results: [[]] }).service.refresh('token'), 'Sesión inválida o expirada'],
+  ])('informa %s', async (_caso, action, message) => {
+    await expect(action()).rejects.toThrow(message);
+  });
+
+  it('un token revocado se rechaza antes de buscar al usuario', async () => {
+    const revoked = { id: 'token-1', userId: 'user-1', revokedAt: new Date(), expiresAt: new Date(Date.now() + 60_000) };
+    const { service, users } = build({ results: [[revoked]] });
+
+    await expect(service.refresh('token')).rejects.toThrow('Sesión inválida o expirada');
+    expect(users.findById).not.toHaveBeenCalled();
+  });
+});
+
 describe('AuthService.logout', () => {
   it('revoca el refresh token indicado', async () => {
     const { service, database } = build();

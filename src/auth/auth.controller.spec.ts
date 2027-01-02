@@ -56,6 +56,21 @@ describe('AuthController', () => {
     );
   });
 
+  it.each([
+    [undefined, undefined, false, 7],
+    ['production', '2', true, 2],
+  ])('con NODE_ENV=%s y duración %s la cookie queda secure=%s y dura %s días', async (nodeEnv, days, secure, expected) => {
+    vi.stubEnv('NODE_ENV', nodeEnv as string);
+    vi.stubEnv('REFRESH_TOKEN_EXPIRES_IN_DAYS', days as string);
+    service.login.mockResolvedValue({ accessToken: 'access', refreshToken: 'refresh' });
+    const res = response();
+
+    await controller.login({ id: 'user-1', email: 'ana@test.com' }, res);
+
+    expect(res.cookie.mock.calls[0]![2]).toMatchObject({ secure, maxAge: expected * 86_400_000 });
+    vi.unstubAllEnvs();
+  });
+
   it('refresh rechaza una petición sin cookie', async () => {
     await expect(controller.refresh(requestWith({}), response())).rejects.toThrow(UnauthorizedException);
     await expect(controller.refresh(requestWith(), response())).rejects.toThrow(UnauthorizedException);

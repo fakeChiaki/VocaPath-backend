@@ -39,6 +39,6 @@ export function fakeDb(...results: unknown[]) {
     db: db as DrizzleDb,
     calls,
     pending: () => queue.length,
-    argsOf: (method: string) => invocations.find((i) => i.method === method)?.args,
+    argsOf: (method: string, nth = 0) => invocations.filter((i) => i.method === method)[nth]?.args,
   };
 }

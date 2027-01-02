@@ -119,6 +119,12 @@ El dashboard queda en <http://localhost:3001/d/vocapath-load> (p95/p99, peticion
 
 El generador de carga y la API corren en el mismo equipo: las cifras sirven para comparar y encontrar cuellos de botella, no como capacidad de producción.
 
+### Mutación (Stryker)
+
+`pnpm run test:mutation` altera el código de los 12 casos de uso y comprueba que las pruebas unitarias detecten cada cambio. No necesita base de datos y tarda unos 15 minutos; el reporte queda en `reports/mutation/mutation.html`.
+
+Última medición: 74,9 % (87,3 % sin los scrapers y 69,8 % en los scrapers). Se excluyen los mutantes estáticos, que concentraban el 62 % del tiempo. La corrida falla bajo 70 % y en GitHub Actions se ejecuta en cada push a `develop` y `main`.
+
 ### Casos de uso cubiertos
 
 Los 12 casos de uso tienen escenarios Gherkin ejecutables (6 de 12 además con TDD). La cobertura se mide sobre todos sus módulos, incluidos los scrapers. Solo quedan fuera los archivos sin lógica propia (módulos de Nest, DTO, tipos, decoradores y el guard de Passport), la entrada CLI `src/scraper/run.ts` y, según el alcance, el arranque y la infraestructura de datos.
