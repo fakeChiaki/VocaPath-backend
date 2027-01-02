@@ -105,6 +105,20 @@ Hay tres niveles de pruebas. Las de integración y las BDD usan una base **Postg
 
 Cobertura: `pnpm run test:cov:unit` mide solo las unitarias y `pnpm run test:cov` suma unitarias e integración. Ambos generan `coverage/lcov.info` y un reporte HTML en `coverage/index.html`. El umbral es 70 % (líneas, ramas, funciones y sentencias) y la corrida falla si baja.
 
+### Carga y estrés (k6 y Grafana)
+
+Requiere Docker y el puerto 3000 libre. Cada corrida crea desde cero la base `vocapath_load`, compila la API, la levanta con el límite de autenticación elevado y ejecuta k6 contra los 25 endpoints.
+
+| Comando | Perfil |
+|---|---|
+| `pnpm run test:load` | Sube a 50 usuarios virtuales en 1 minuto, los sostiene 5 y baja en 1 |
+| `pnpm run test:stress` | Escalones de 50, 100, 200 y 400 usuarios virtuales |
+| `node load/run.mjs smoke` | Una sola iteración, para comprobar que el script funciona |
+
+El dashboard queda en <http://localhost:3001/d/vocapath-load> (p95/p99, peticiones por segundo, errores, CPU, memoria y event loop) y los resultados por endpoint en `load/results/`. El umbral es p90 ≤ 300 ms en las lecturas (RNF01) y menos de 1 % de errores; en estrés se espera superarlo. Para apagar el monitoreo: `docker compose -f load/docker-compose.yml down`.
+
+El generador de carga y la API corren en el mismo equipo: las cifras sirven para comparar y encontrar cuellos de botella, no como capacidad de producción.
+
 ### Casos de uso cubiertos
 
 Los 12 casos de uso tienen escenarios Gherkin ejecutables (6 de 12 además con TDD). La cobertura se mide sobre todos sus módulos, incluidos los scrapers. Solo quedan fuera los archivos sin lógica propia (módulos de Nest, DTO, tipos, decoradores y el guard de Passport), la entrada CLI `src/scraper/run.ts` y, según el alcance, el arranque y la infraestructura de datos.
