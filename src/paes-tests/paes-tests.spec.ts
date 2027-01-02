@@ -40,7 +40,11 @@ describe('PaesTestsService.getQuestions', () => {
   });
 
   it('rechaza una mención en una materia que no es Ciencias', async () => {
-    await expect(build().service.getQuestions('lectora', 'biologia')).rejects.toThrow(BadRequestException);
+    await expect(build().service.getQuestions('lectora', 'biologia')).rejects.toThrow('La mención solo aplica para la materia Ciencias');
+  });
+
+  it('entrega las preguntas de Ciencias con su mención', async () => {
+    expect(await build(bank).service.getQuestions('ciencias', 'biologia')).toHaveLength(4);
   });
 
   it('responde 404 si la materia no tiene preguntas', async () => {
@@ -82,6 +86,13 @@ describe('PaesTestsService.submitAttempt', () => {
 
     await expect(build(bank).service.submitAttempt('user-1', repeated)).rejects.toThrow(BadRequestException);
     await expect(build(bank).service.submitAttempt('user-1', foreign)).rejects.toThrow(BadRequestException);
+  });
+
+  it('rechaza una respuesta de más aunque cubra todas las preguntas', async () => {
+    const extra = dto([0, 0, 0, 0, 0]);
+    extra.answers[4]!.questionId = 'q1';
+
+    await expect(build(bank).service.submitAttempt('user-1', extra)).rejects.toThrow('no coinciden con el banco');
   });
 
   it('rechaza una alternativa que la pregunta no tiene, sin guardar el intento', async () => {

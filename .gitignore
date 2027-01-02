@@ -29,3 +29,7 @@ coverage/
 
 # Credenciales locales de SonarQube
 .sonar.local
+
+# Pruebas de mutación
+.stryker-tmp/
+reports/

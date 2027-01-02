@@ -1,14 +1,16 @@
 import https from 'node:https';
 
 // shortcut: parser HTTP laxo porque demre.cl envía un encabezado inválido que rechaza fetch; solo para esta descarga pública
-export function download(url: string, redirects = 3): Promise<Uint8Array> {
+export function download(url: string, redirects = 5): Promise<Uint8Array> {
   return new Promise((resolve, reject) => {
     https
       .get(url, { insecureHTTPParser: true }, (res) => {
         const { statusCode = 0, headers } = res;
         if (statusCode >= 300 && statusCode < 400 && headers.location && redirects > 0) {
           res.resume();
-          resolve(download(new URL(headers.location, url).toString(), redirects - 1));
+          // DEMRE redirige pasando por http://; se sube a https para no descargar nada en claro.
+          const next = new URL(headers.location, url).toString().replace(/^http:/, 'https:');
+          resolve(download(next, redirects - 1));
           return;
         }
         if (statusCode !== 200) {

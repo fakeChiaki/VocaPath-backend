@@ -1,0 +1,1298 @@
+{
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [],
+    "checks": [
+      {
+        "path": "::respuesta 2xx",
+        "id": "42d199604203fce026753c8b01090342",
+        "passes": 77775,
+        "fails": 0,
+        "name": "respuesta 2xx"
+      }
+    ]
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "p(90)",
+      "p(95)",
+      "p(99)",
+      "max"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "testRunDurationMs": 436266.01348,
+    "isStdOutTTY": false,
+    "isStdErrTTY": false
+  },
+  "metrics": {
+    "http_reqs{name:GET /paes-tests/attempts/:subject}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:PUT /scores/:factor}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 6890,
+        "rate": 15.793116555286886
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{name:GET /scores}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 6.880204856894039,
+        "p(90)": 11.7593452,
+        "p(95)": 15.335783399999993,
+        "p(99)": 22.631810039999998,
+        "max": 37.174998
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:DELETE /favorites/:careerId}": {
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "http_reqs{name:POST /favorites/:careerId}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{name:GET /auth/me}": {
+      "contains": "time",
+      "values": {
+        "p(99)": 18.36837539999999,
+        "max": 67.696822,
+        "avg": 5.550096554716975,
+        "p(90)": 9.480797599999997,
+        "p(95)": 12.102269999999999
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_req_duration{name:GET /careers/compare}": {
+      "contains": "time",
+      "values": {
+        "avg": 8.650572339622636,
+        "p(90)": 15.3563062,
+        "p(95)": 19.2062076,
+        "p(99)": 28.79886815999997,
+        "max": 55.302497
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_req_duration{name:DELETE /favorites/:careerId}": {
+      "contains": "time",
+      "values": {
+        "p(95)": 16.388361199999995,
+        "p(99)": 26.171367639999982,
+        "max": 58.653916,
+        "avg": 7.72138907547169,
+        "p(90)": 12.943409599999999
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_req_duration{name:POST /auth/login}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 114.8362969,
+        "p(95)": 120.3365063,
+        "p(99)": 135.86038076,
+        "max": 138.323885,
+        "avg": 94.67187565454546
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:GET /vocational-tests/attempts}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 173.989193,
+        "avg": 11.356583923551634,
+        "p(90)": 20.784694599999998,
+        "p(95)": 28.136860199999912,
+        "p(99)": 73.56219934000013
+      }
+    },
+    "http_reqs{name:DELETE /scores/:factor}": {
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "http_req_failed{name:POST /auth/logout}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "fails": 330,
+        "rate": 0,
+        "passes": 0
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{name:GET /universities/:id}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 13.045679999999997,
+        "p(95)": 17.496421999999995,
+        "p(99)": 25.45240991999999,
+        "max": 41.05796,
+        "avg": 7.232316081857769
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "iteration_duration": {
+      "values": {
+        "avg": 5270.565994936439,
+        "p(90)": 5415.4195282,
+        "p(95)": 5472.4958984,
+        "p(99)": 5593.52208196,
+        "max": 5867.331667
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_reqs{name:GET /health}": {
+      "contains": "default",
+      "values": {
+        "rate": 0.7564192254346404,
+        "count": 330
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "http_req_failed{name:GET /scores}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3445
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:POST /vocational-tests/attempts}": {
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 335,
+        "rate": 0.7678801227897107
+      }
+    },
+    "http_req_duration{type:read}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 35.7389261900001,
+        "max": 89.811493,
+        "avg": 9.457224981839508,
+        "p(90)": 17.70195779999999,
+        "p(95)": 22.803634449999993
+      },
+      "thresholds": {
+        "p(90)<=300": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:GET /auth/me}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{name:POST /auth/refresh}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 330
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:GET /universities/:id}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{name:POST /auth/login}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 330
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{name:GET /vocational-tests/attempts}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 18.528448033962256,
+        "p(90)": 33.216665199999994,
+        "p(95)": 40.20759239999996,
+        "p(99)": 56.26699695999998,
+        "max": 88.776472
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:POST /auth/refresh}": {
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 330,
+        "rate": 0.7564192254346404
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.47335967559779607,
+        "p(90)": 1.0272066,
+        "p(95)": 2.9512100999999995,
+        "p(99)": 6.751719960000029,
+        "max": 27.806452
+      }
+    },
+    "http_reqs{name:POST /paes-tests/attempts}": {
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      }
+    },
+    "http_req_failed{name:GET /health}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 330
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{name:GET /careers/compare}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3445
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{name:GET /careers/:id}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3445
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{name:GET /careers/:id}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 29.68351107999998,
+        "max": 62.963171,
+        "avg": 8.725138490566044,
+        "p(90)": 15.7406376,
+        "p(95)": 20.59753999999999
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{name:POST /auth/logout}": {
+      "values": {
+        "p(90)": 8.313217200000006,
+        "p(95)": 10.600950950000007,
+        "p(99)": 13.703074049999993,
+        "max": 50.565548,
+        "avg": 5.153313939393943
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_failed{name:DELETE /scores/:factor}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 0,
+        "fails": 3445,
+        "rate": 0
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{name:POST /paes-tests/attempts}": {
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 21.664386036284533,
+        "p(90)": 37.6668746,
+        "p(95)": 48.5522736,
+        "p(99)": 65.84208176,
+        "max": 113.21766
+      }
+    },
+    "http_reqs{name:GET /favorites}": {
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_duration{name:GET /favorites}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 23.840329599999972,
+        "p(99)": 36.257563559999994,
+        "max": 75.052894,
+        "avg": 10.35566777039188,
+        "p(90)": 18.421591199999995
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{name:GET /simulator/:careerId}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 15.546959799999996,
+        "p(95)": 20.343847199999985,
+        "p(99)": 30.177882959999984,
+        "max": 44.297868,
+        "avg": 9.332757853701025
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:GET /paes-dates}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:GET /careers/:id}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.017529519947745358,
+        "p(90)": 0.031875,
+        "p(95)": 0.050789299999999975,
+        "p(99)": 0.08667486000000002,
+        "max": 1.554458
+      }
+    },
+    "http_req_failed{name:GET /auth/me}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 0,
+        "fails": 3445,
+        "rate": 0
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{name:GET /careers}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 11.717376783067252,
+        "p(90)": 19.759675800000004,
+        "p(95)": 24.264988999999986,
+        "p(99)": 34.812283380000004,
+        "max": 89.811493
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{name:GET /vocational-tests/questions}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3445
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:GET /vocational-tests/questions}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:POST /auth/logout}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 0.7564192254346404,
+        "count": 330
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{name:GET /paes-dates}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "fails": 3445,
+        "rate": 0,
+        "passes": 0
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{name:GET /paes-tests/questions}": {
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3445
+      }
+    },
+    "http_req_duration{name:DELETE /scores/:factor}": {
+      "values": {
+        "max": 62.286614,
+        "avg": 10.797611521915831,
+        "p(90)": 18.470786999999998,
+        "p(95)": 23.750889,
+        "p(99)": 34.892886559999994
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_duration{name:PUT /scores/:factor}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 14.982359174165433,
+        "p(90)": 26.2674913,
+        "p(95)": 32.16251479999993,
+        "p(99)": 48.432081199999956,
+        "max": 124.822965
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{name:PUT /scores/:factor}": {
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 6890
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "http_req_tls_handshaking": {
+      "values": {
+        "max": 0,
+        "avg": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_failed{name:POST /paes-tests/attempts}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3445
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{name:GET /health}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 7.535299900000002,
+        "p(95)": 9.83891065,
+        "p(99)": 14.554917439999986,
+        "max": 22.715624,
+        "avg": 3.933387836363636
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 78079,
+        "rate": 178.97108091730692
+      }
+    },
+    "http_req_duration{name:GET /universities}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 55.965801,
+        "avg": 6.4541825474601024,
+        "p(90)": 11.6334346,
+        "p(95)": 14.812877999999998,
+        "p(99)": 22.44285596
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:GET /universities}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{name:POST /favorites/:careerId}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 58.8007224,
+        "max": 89.634041,
+        "avg": 19.720697357619787,
+        "p(90)": 36.13466379999999,
+        "p(95)": 43.2772976
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 7.896558277643443,
+        "count": 3445
+      }
+    },
+    "http_req_duration{name:GET /paes-tests/questions}": {
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 16.768742999999997,
+        "p(99)": 26.663833719999985,
+        "max": 46.258182,
+        "avg": 7.512561036284471,
+        "p(90)": 12.746038
+      }
+    },
+    "http_req_duration{name:GET /vocational-tests/questions}": {
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 56.106558,
+        "avg": 9.816471987808422,
+        "p(90)": 17.591699,
+        "p(95)": 22.055751199999982,
+        "p(99)": 33.14621419999999
+      }
+    },
+    "http_req_failed{name:GET /simulator/:careerId}": {
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3445
+      }
+    },
+    "http_req_duration{name:POST /vocational-tests/attempts}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 26.654529797014913,
+        "p(90)": 47.43857080000001,
+        "p(95)": 59.43119590000001,
+        "p(99)": 75.06712938,
+        "max": 103.336694
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{name:POST /auth/refresh}": {
+      "values": {
+        "avg": 14.28795290303031,
+        "p(90)": 24.584874600000003,
+        "p(95)": 28.10414885000001,
+        "p(99)": 49.98726082999998,
+        "max": 57.997605
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_duration{name:GET /paes-dates}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 10.279092799999999,
+        "p(95)": 13.23610579999999,
+        "p(99)": 21.089515399999996,
+        "max": 38.993987,
+        "avg": 5.994917976777937
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{name:GET /paes-tests/attempts/:subject}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3445
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:POST /auth/register}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 0.7564192254346404,
+        "count": 330
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:GET /careers/compare}": {
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_reqs{name:GET /paes-tests/questions}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{name:POST /auth/register}": {
+      "contains": "time",
+      "values": {
+        "max": 152.139567,
+        "avg": 95.90746122424238,
+        "p(90)": 119.1020732,
+        "p(95)": 127.1174197,
+        "p(99)": 140.02809516
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_req_failed{name:POST /vocational-tests/attempts}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 0,
+        "fails": 335,
+        "rate": 0
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "fails": 78079,
+        "rate": 0,
+        "passes": 0
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 0,
+        "max": 50
+      }
+    },
+    "http_req_failed{name:GET /vocational-tests/attempts}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3445
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:POST /auth/login}": {
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 330,
+        "rate": 0.7564192254346404
+      }
+    },
+    "http_reqs{name:GET /scores}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:GET /simulator/:careerId}": {
+      "contains": "default",
+      "values": {
+        "count": 3445,
+        "rate": 7.896558277643443
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "http_req_duration{name:GET /paes-tests/attempts/:subject}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 77.929389,
+        "avg": 11.659267722206089,
+        "p(90)": 20.174442399999997,
+        "p(95)": 25.5468074,
+        "p(99)": 42.50571875999999
+      },
+      "thresholds": {
+        "max>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{name:POST /auth/register}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 330
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{name:GET /universities/:id}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3445
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "rate": 75682.64998830501,
+        "count": 33017768
+      }
+    },
+    "http_req_failed{name:DELETE /favorites/:careerId}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3445
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 74.69168952000022,
+        "max": 174.220732,
+        "avg": 11.847473119097486,
+        "p(90)": 21.731021399999996,
+        "p(95)": 29.28943469999997
+      }
+    },
+    "http_req_connecting": {
+      "contains": "time",
+      "values": {
+        "avg": 0.0019275149912268345,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 12.610785
+      },
+      "type": "trend"
+    },
+    "http_req_failed{name:POST /favorites/:careerId}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 0,
+        "fails": 3445,
+        "rate": 0
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs{name:GET /careers}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 10335,
+        "rate": 23.68967483293033
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_blocked": {
+      "values": {
+        "max": 12.69142,
+        "avg": 0.006090441962627579,
+        "p(90)": 0.005901199999999997,
+        "p(95)": 0.007276,
+        "p(99)": 0.013736440000000003
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 77775,
+        "fails": 0
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 174.220732,
+        "avg": 11.847473119097486,
+        "p(90)": 21.731021399999996,
+        "p(95)": 29.28943469999997,
+        "p(99)": 74.69168952000022
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "rate": 1820297.3586353087,
+        "count": 794133872
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "min": 50,
+        "max": 50,
+        "value": 50
+      }
+    },
+    "http_req_failed{name:GET /favorites}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3445
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{name:GET /careers}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 10335
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{name:GET /universities}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 3445
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    }
+  }
+}

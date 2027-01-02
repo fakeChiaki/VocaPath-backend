@@ -10,7 +10,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov', 'html'],
-      // Ámbito de la entrega: módulos de los casos de uso UC01-03, UC05-06 y UC10-12.
+      // Ámbito: los módulos de todos los casos de uso.
       include: [
         'src/app.setup.ts',
         'src/app.controller.ts',
@@ -21,6 +21,10 @@ export default defineConfig({
         'src/careers/**/*.ts',
         'src/favorites/**/*.ts',
         'src/simulator/**/*.ts',
+        'src/vocational-tests/**/*.ts',
+        'src/paes-dates/**/*.ts',
+        'src/universities/**/*.ts',
+        'src/scraper/**/*.ts',
       ],
       // Sin lógica propia: declaraciones de módulos, DTO (validan con decoradores), tipos y glue de Nest/Passport.
       exclude: [
@@ -30,6 +34,7 @@ export default defineConfig({
         'src/**/types/**',
         'src/auth/decorators/**',
         'src/auth/guards/local-auth.guard.ts',
+        'src/scraper/run.ts',
       ],
       thresholds: { lines: 70, branches: 70, functions: 70, statements: 70 },
     },

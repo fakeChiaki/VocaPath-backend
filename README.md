@@ -100,14 +100,34 @@ Hay tres niveles de pruebas. Las de integración y las BDD usan una base **Postg
 | Nivel | Comando | Qué prueba | Dónde está |
 |---|---|---|---|
 | Unitarias | `pnpm run test:unit` | Servicios, controladores, guard y estrategias de forma aislada (la base de datos se reemplaza por un doble: `test/support/fake-db.ts`) | `src/**/*.spec.ts` |
-| Integración | `pnpm run test:integration` | La aplicación completa de Nest con supertest y Postgres real: autenticación y sesiones, puntajes, prueba PAES, simulador, favoritas, comparador y scraper DEMRE | `test/integration/*.int-spec.ts` |
-| BDD | `pnpm run test:bdd` | Escenarios Gherkin de 8 casos de uso, con glue code que llama a la API real | `features/*.feature` y `features/step_definitions/` |
+| Integración | `pnpm run test:integration` | La aplicación completa de Nest con supertest y Postgres real: autenticación y sesiones, puntajes, prueba PAES, simulador, favoritas, comparador, test vocacional, fechas PAES, carreras, universidades y scrapers (con las fuentes externas simuladas) | `test/integration/*.int-spec.ts` |
+| BDD | `pnpm run test:bdd` | Escenarios Gherkin de los 12 casos de uso, con glue code que llama a la API real | `features/*.feature` y `features/step_definitions/` |
 
 Cobertura: `pnpm run test:cov:unit` mide solo las unitarias y `pnpm run test:cov` suma unitarias e integración. Ambos generan `coverage/lcov.info` y un reporte HTML en `coverage/index.html`. El umbral es 70 % (líneas, ramas, funciones y sentencias) y la corrida falla si baja.
 
+### Carga y estrés (k6 y Grafana)
+
+Requiere Docker y el puerto 3000 libre. Cada corrida crea desde cero la base `vocapath_load`, compila la API, la levanta con el límite de autenticación elevado y ejecuta k6 contra los 25 endpoints.
+
+| Comando | Perfil |
+|---|---|
+| `pnpm run test:load` | Sube a 50 usuarios virtuales en 1 minuto, los sostiene 5 y baja en 1 |
+| `pnpm run test:stress` | Escalones de 50, 100, 200 y 400 usuarios virtuales |
+| `node load/run.mjs smoke` | Una sola iteración, para comprobar que el script funciona |
+
+El dashboard queda en <http://localhost:3001/d/vocapath-load> (p95/p99, peticiones por segundo, errores, CPU, memoria y event loop) y los resultados por endpoint en `load/results/`. El umbral es p90 ≤ 300 ms en las lecturas (RNF01) y menos de 1 % de errores; en estrés se espera superarlo. Para apagar el monitoreo: `docker compose -f load/docker-compose.yml down`.
+
+El generador de carga y la API corren en el mismo equipo: las cifras sirven para comparar y encontrar cuellos de botella, no como capacidad de producción.
+
+### Mutación (Stryker)
+
+`pnpm run test:mutation` altera el código de los 12 casos de uso y comprueba que las pruebas unitarias detecten cada cambio. No necesita base de datos y tarda unos 15 minutos; el reporte queda en `reports/mutation/mutation.html`.
+
+Última medición: 74,9 % (87,3 % sin los scrapers y 69,8 % en los scrapers). Se excluyen los mutantes estáticos, que concentraban el 62 % del tiempo. La corrida falla bajo 70 % y en GitHub Actions se ejecuta en cada push a `develop` y `main`.
+
 ### Casos de uso cubiertos
 
-La cobertura se mide sobre los módulos de los casos de uso implementados con BDD (8 de 12, el 67 %; 6 de 12 además con TDD): UC01 Registrarse, UC02 Iniciar sesión, UC03 Cerrar sesión, UC05 Rendir prueba tipo PAES, UC06 Revisar puntajes, UC10 Comparar carreras, UC11 Gestionar favoritas y UC12 Simular postulación. Es decir `auth`, `users`, `scores`, `paes-tests`, `careers`, `favorites` y `simulator`. Quedan fuera de la medición los scrapers, el test vocacional, las fechas PAES y las universidades, además de los archivos sin lógica propia (módulos de Nest, DTO, tipos y decoradores).
+Los 12 casos de uso tienen escenarios Gherkin ejecutables (6 de 12 además con TDD). La cobertura se mide sobre todos sus módulos, incluidos los scrapers. Solo quedan fuera los archivos sin lógica propia (módulos de Nest, DTO, tipos, decoradores y el guard de Passport), la entrada CLI `src/scraper/run.ts` y, según el alcance, el arranque y la infraestructura de datos.
 
 ### Ciclos TDD
 
@@ -124,7 +144,7 @@ La cobertura se mide sobre los módulos de los casos de uso implementados con BD
 
 ### Evidencia
 
-Cifras actuales: 140 pruebas de Vitest (113 unitarias y 27 de integración) y 46 escenarios BDD, todos en verde.
+Cifras actuales: 211 pruebas de Vitest (169 unitarias y 42 de integración) y 66 escenarios BDD, todos en verde.
 
 En `docs/evidence/` están las salidas guardadas: BDD (rojo y verde), las fases de cada ciclo TDD (`tdd-N-*.txt`), la cobertura unitaria y total, las pruebas de integración y SonarQube (resumen y capturas).
 
@@ -153,4 +173,4 @@ MSYS_NO_PATHCONV=1 docker run --rm \
   -v "$(pwd -W):/usr/src" sonarsource/sonar-scanner-cli
 ```
 
-La configuración del análisis está en `sonar-project.properties`: se analiza todo `src`, y la cobertura se exige sobre el ámbito implementado (las exclusiones están comentadas ahí). El último resultado, incluido el código nuevo del Avance 2 (proyecto `Vocapath-milestone-2`), está en `docs/evidence/sonar-resumen.md`.
+La configuración del análisis está en `sonar-project.properties`: se analiza todo `src`, y las exclusiones de cobertura están comentadas ahí. El último resultado, incluido el código nuevo del Avance 2 (proyecto `Vocapath-milestone-2`), está en `docs/evidence/sonar-resumen.md`.
