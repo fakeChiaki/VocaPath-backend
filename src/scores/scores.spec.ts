@@ -29,6 +29,26 @@ describe('ScoresService', () => {
     expect(argsOf('values')![0]).toMatchObject({ userId: 'user-1', factor: 'nem', value: 850, source: 'manual' });
   });
 
+  it('setManual sobrescribe el puntaje existente y lo desvincula de la prueba', async () => {
+    const { db, argsOf } = fakeDb([]);
+
+    await new ScoresService(db).setManual('user-1', 'nem', 850);
+
+    const conflict = argsOf('onConflictDoUpdate')![0] as { target: unknown[]; set: object };
+    expect(conflict.target).toHaveLength(2);
+    expect(conflict.set).toMatchObject({ value: 850, source: 'manual', attemptId: null });
+  });
+
+  it('upsertFromAttempt sobrescribe el puntaje existente con el de la prueba', async () => {
+    const { db, argsOf } = fakeDb();
+
+    await new ScoresService(db).upsertFromAttempt('user-1', 'lectora', 588, 'attempt-1');
+
+    const conflict = argsOf('onConflictDoUpdate')![0] as { target: unknown[]; set: object };
+    expect(conflict.target).toHaveLength(2);
+    expect(conflict.set).toMatchObject({ value: 588, source: 'paes_attempt', attemptId: 'attempt-1' });
+  });
+
   it('setManual crea el puntaje cuando no existía', async () => {
     const { db, calls } = fakeDb([]);
 

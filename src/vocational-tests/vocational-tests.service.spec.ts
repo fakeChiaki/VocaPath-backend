@@ -1,4 +1,3 @@
-import { BadRequestException } from '@nestjs/common';
 import { describe, expect, it, vi } from 'vitest';
 import type { CareersService } from '../careers/careers.service.js';
 import { fakeDb } from '../../test/support/fake-db.js';
@@ -43,10 +42,11 @@ describe('VocationalTestsService', () => {
     ['falta una respuesta', [answer('q1', 'a'), answer('q2', 'b')]],
     ['se repite una pregunta', [answer('q1', 'a'), answer('q1', 'a'), answer('q2', 'b')]],
     ['la pregunta no existe', [answer('q1', 'a'), answer('q2', 'b'), answer('zz', 'c')]],
+    ['sobra una respuesta', [answer('q1', 'a'), answer('q2', 'b'), answer('q3', 'c'), answer('q1', 'a')]],
   ])('rechaza el intento si %s', async (_caso, answers) => {
     const { service: sut } = service(questions);
 
-    await expect(sut.submitAttempt('u1', answers)).rejects.toThrow(BadRequestException);
+    await expect(sut.submitAttempt('u1', answers)).rejects.toThrow('no coinciden con el banco');
   });
 
   it.each([
