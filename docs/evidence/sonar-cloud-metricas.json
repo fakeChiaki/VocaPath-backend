@@ -1,0 +1,156 @@
+{
+  "fakeChiaki_VocaPath-backend": {
+    "analysis": {
+      "date": "2027-01-02T05:15:21+0000",
+      "revision": "6b3207c814ef784a3e5b758a6c2fd85c04c94d6d"
+    },
+    "qualityGate": {
+      "status": "OK",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "100.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ]
+    },
+    "measures": {
+      "coverage": "95.6",
+      "reliability_rating": "1.0",
+      "duplicated_lines_density": "0.0",
+      "code_smells": "0",
+      "security_rating": "1.0",
+      "new_coverage": "100.0",
+      "security_hotspots": "0",
+      "sqale_index": "0",
+      "sqale_rating": "1.0",
+      "bugs": "0",
+      "alert_status": "OK",
+      "branch_coverage": "88.5",
+      "ncloc": "3299",
+      "vulnerabilities": "0",
+      "line_coverage": "99.5",
+      "new_duplicated_lines_density": "0.0"
+    }
+  },
+  "fakeChiaki_VocaPath": {
+    "analysis": {
+      "date": "2027-01-02T05:20:15+0000",
+      "revision": "306f6764c66722efbf60e5129177f5cd28d180b2"
+    },
+    "qualityGate": {
+      "status": "OK",
+      "conditions": [
+        {
+          "status": "OK",
+          "metricKey": "new_reliability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_maintainability_rating",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "1",
+          "actualValue": "1"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_coverage",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "80",
+          "actualValue": "95.5"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_duplicated_lines_density",
+          "comparator": "GT",
+          "periodIndex": 1,
+          "errorThreshold": "3",
+          "actualValue": "0.0"
+        },
+        {
+          "status": "OK",
+          "metricKey": "new_security_hotspots_reviewed",
+          "comparator": "LT",
+          "periodIndex": 1,
+          "errorThreshold": "100",
+          "actualValue": "100.0"
+        }
+      ]
+    },
+    "measures": {
+      "coverage": "95.2",
+      "reliability_rating": "1.0",
+      "duplicated_lines_density": "0.0",
+      "code_smells": "0",
+      "security_rating": "1.0",
+      "new_coverage": "95.45454545454545",
+      "security_hotspots": "0",
+      "sqale_index": "0",
+      "sqale_rating": "1.0",
+      "bugs": "0",
+      "alert_status": "OK",
+      "branch_coverage": "90.0",
+      "ncloc": "2433",
+      "vulnerabilities": "0",
+      "line_coverage": "98.6",
+      "new_duplicated_lines_density": "0.0"
+    }
+  }
+}
